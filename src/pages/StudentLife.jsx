@@ -12,7 +12,7 @@ export default function StudentLife() {
           {STUDENT_LIFE.map((t) => (
             <figure key={t} className="m-0">
               <Placeholder label={t} />
-              <figcaption className="py-2"><b className="text-navy">{t}</b><br /><span className="text-xs text-slate-500">Replace with a real event photograph and caption.</span></figcaption>
+              <figcaption className="py-2"><b className="text-navy">{t}</b><br /><span className="text-xs text-slate-500"></span></figcaption>
             </figure>
           ))}
         </div>

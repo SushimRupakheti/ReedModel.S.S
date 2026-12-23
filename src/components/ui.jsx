@@ -53,19 +53,3 @@ export function IconCard({ icon: Icon, title, text, accent = 'border-leaf' }) {
     </div>
   )
 }
-
-export function NoticeItem({ n }) {
-  return (
-    <article className="mb-3 rounded-xl border border-orange-100 border-l-4 border-l-accent bg-orange-50/70 p-4 transition-shadow hover:shadow-md">
-      <div className="flex flex-wrap items-center gap-2 text-xs">
-        <span className="rounded bg-mist px-2 py-0.5 font-semibold text-navy">{n.category}</span>
-        <span className="rounded bg-orange-100 px-2 py-0.5 font-semibold text-orange-800">Example</span>
-        <span className="text-slate-500">{n.date}</span>
-      </div>
-      <h3 className="mt-2">{n.title}</h3>
-      <p className="mb-2 text-slate-600">{n.summary}</p>
-      {/* Integration point: link to the full notice page or PDF */}
-      <Button variant="outline" className="!px-3 !py-1" onClick={() => alert('Integration point: link to the full notice here.')}>Read More</Button>
-    </article>
-  )
-}

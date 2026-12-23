@@ -13,7 +13,6 @@ export default function Facilities() {
             <div key={t} className="card"><Placeholder label={t} /><h3 className="mt-3">{t}</h3><p className="m-0 text-slate-600">{d}</p></div>
           ))}
         </div>
-        <p className="mt-4 text-xs text-slate-500">Only verified features are listed. Add photographs and further facilities once confirmed.</p>
       </Section>
     </>
   )

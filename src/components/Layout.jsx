@@ -116,7 +116,7 @@ function Footer() {
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <div className="mb-3 flex items-center gap-3"><Logo size={44} /><b className="text-white">{SITE.name}</b></div>
-            <p>A co-educational school in Swoyambhu, Kathmandu, offering education from Nursery to Grade 12 since 1998 A.D.</p>
+            <p>A co-educational school in Swoyambhu, Kathmandu, offering education from Nursery to Grade 12, plus Bachelor's and Master's programmes, since 1998 A.D.</p>
           </div>
           <div>
             <h3 className="!text-white text-base">Quick Links</h3>
@@ -127,6 +127,10 @@ function Footer() {
             <Link to="/academics" className={col}>Nursery to Grade 10</Link>
             <Link to="/academics#science" className={col}>+2 Science</Link>
             <Link to="/academics#management" className={col}>+2 Management</Link>
+            <Link to="/academics#humanities" className={col}>+2 Humanities</Link>
+            <Link to="/academics#law" className={col}>+2 Law</Link>
+            <Link to="/academics#bachelors" className={col}>Bachelor's Programmes</Link>
+            <Link to="/academics#masters" className={col}>Master's Programme</Link>
           </div>
           <div>
             <h3 className="!text-white text-base">Contact</h3>

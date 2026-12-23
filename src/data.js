@@ -22,30 +22,24 @@ export const NAV = [
   { label: 'Academics', to: '/academics', children: [
     { label: 'All Levels', to: '/academics' },
     { label: '+2 Science', to: '/academics#science' },
-    { label: '+2 Management', to: '/academics#management' } ] },
+    { label: '+2 Management', to: '/academics#management' },
+    { label: '+2 Humanities', to: '/academics#humanities' },
+    { label: '+2 Law', to: '/academics#law' },
+    { label: "Bachelor's Programmes", to: '/academics#bachelors' },
+    { label: "Master's Programme", to: '/academics#masters' } ] },
   { label: 'Admissions', to: '/admissions', children: [
     { label: 'Admission Process', to: '/admissions' },
     { label: 'Enquiry Form', to: '/admissions#enquiry' },
     { label: 'FAQs', to: '/admissions#faq' } ] },
   { label: 'Facilities', to: '/facilities' },
   { label: 'Student Life', to: '/student-life' },
-  { label: 'Notices', to: '/notices' },
   { label: 'Contact', to: '/contact' },
 ]
 
-export const LEVELS = ['Nursery – ECD', 'Primary', 'Lower Secondary', 'Secondary', '+2 Science', '+2 Management']
+export const LEVELS = ['Nursery – ECD', 'Primary', 'Lower Secondary', 'Secondary', '+2 Science', '+2 Management', '+2 Humanities', '+2 Law', "BBS (T.U.)", "BCA (T.U.)", "BHM (P.U.)", "MBS (T.U.)"]
 
-// SAMPLE notices only. Replace with real notices (or load from an API/CMS).
-export const NOTICE_CATEGORIES = ['General Notices', 'Admissions', 'Examinations', 'Events', 'Holidays']
-export const NOTICES = [
-  { id: 1, title: 'Admission enquiries open', category: 'Admissions', date: '2023-09-01', summary: 'We are currently accepting admission enquiries for the upcoming academic year.' },
-  { id: 2, title: 'Examination schedule released', category: 'Examinations', date: '2023-09-01', summary: 'The examination schedule for the current term has been published.' },
-  { id: 3, title: 'School event announced', category: 'Events', date: '2023-09-01', summary: 'An exciting event is planned for the upcoming week.' },
-  { id: 4, title: 'Holiday information', category: 'Holidays', date: '2023-09-01', summary: 'Information about the upcoming holidays has been shared.' },
-  { id: 5, title: 'General information for parents and students', category: 'General Notices', date: '2023-09-01', summary: 'Important information for all parents and students.' },
-]
 export const FAQS = [
-  ['Which classes are available?', 'Nursery to Grade 12, including +2 Science and +2 Management.'],
+  ['Which classes are available?', "Nursery to Grade 12, including +2 Science, Management, Humanities and Law, plus BBS, BCA, BHM and MBS programmes."],
   ['Does REED offer scholarships?', 'Yes, for deserving students. Please contact the school for details.'],
   ['What are the fees?', 'REED has a moderate fee structure. Please contact the school office for current fee details.'],
   ['How do I apply?', 'Send an enquiry through the form or call +977-1-4890465.'],

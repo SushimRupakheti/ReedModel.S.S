@@ -6,6 +6,7 @@ import { OBJECTIVES } from '../data.js'
 export default function About() {
   usePageMeta('About Us', 'About REED Model Secondary School: history, vision, mission, values and objectives.')
   return (
+    
     <>
       <PageHeader title="About Us" text="Who we are and what we believe in." />
       <Section>

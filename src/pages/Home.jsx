@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { ArrowDown, ArrowRight, Building2, GraduationCap, ClipboardCheck, Users, UserCheck, Target, Wrench, Ruler, Award, Wallet, Palette, Sprout, Trophy, Music, Search, ChevronLeft, ChevronRight } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import { usePageMeta } from '../components/Layout.jsx'
 import { Button, Section, IconCard } from '../components/ui.jsx'
 import EnquiryForm from '../components/EnquiryForm.jsx'
@@ -13,13 +14,27 @@ const quick = [
   [Users, 'Institution', 'Co-educational', 'border-t-accent', 'bg-orange-50 text-accent'],
 ]
 const why = [
-  [UserCheck, 'Experienced Teachers'], [Target, 'Student-Centred Learning'], [Wrench, 'Practical Education'], [Ruler, 'Academic Discipline'],
-  [Award, 'Scholarships'], [Wallet, 'Affordable Fee Structure'], [Palette, 'Creative Activities'], [Sprout, 'Holistic Development'],
+  [UserCheck, 'Experienced Teachers', 'Learn with guidance from experienced, dedicated educators.'],
+  [Target, 'Student-Centred Learning', "Learning shaped around each student's needs and potential."],
+  [Wrench, 'Practical Education', 'Build skills through hands-on lessons and real-world projects.'],
+  [Ruler, 'Academic Discipline', 'Develop focus, responsibility, and strong study habits.'],
+  [Award, 'Scholarships', 'Scholarship opportunities support deserving students.'],
+  [Wallet, 'Affordable Fee Structure', 'A moderate fee structure helps keep education accessible.'],
+  [Palette, 'Creative Activities', 'Explore interests through arts, culture, and creative projects.'],
+  [Sprout, 'Holistic Development', 'Grow in confidence, character, teamwork, and wellbeing.'],
+]
+const whyIconStyles = [
+  'bg-blue-50 text-brand', 'bg-violet-50 text-violet-700', 'bg-orange-50 text-orange-700', 'bg-emerald-50 text-emerald-700',
 ]
 const schoolSlides = [
   ['/sliders/img1.jpg', 'REED students building a robotics project'],
   ['/sliders/img2.jpg', 'A student working on a robotics project'],
   ['/sliders/IMG_0523.jpeg', 'REED computer laboratory'],
+]
+const storyHighlights = [
+  [Sprout, 'Quality of Life', 'Supportive, well-rounded student development.'],
+  [Users, 'Think Tank', 'Ideas, questions, and collaboration.'],
+  [Search, 'Research-Based Learning', 'Explore, investigate, and apply.'],
 ]
 
 function SchoolImageSlider() {
@@ -41,7 +56,7 @@ function SchoolImageSlider() {
   return (
     <div
       id="school-slider"
-      className="relative min-h-[300px] overflow-hidden bg-navy md:min-h-[420px]"
+      className="relative min-h-[300px] overflow-hidden bg-navy md:min-h-[420px] lg:min-h-[500px]"
       role="region"
       aria-label="Scenes from REED Model Secondary School"
       aria-roledescription="carousel"
@@ -93,17 +108,34 @@ function SchoolImageSlider() {
 
 function SchoolStorySection() {
   return (
-    <Section alt className="!py-10">
-      <div className="grid overflow-hidden rounded-xl border border-line bg-white shadow-[0_14px_38px_rgba(18,40,90,0.10)] lg:grid-cols-2">
-        <div className="flex min-h-[300px] items-center p-8 sm:p-12">
-          <div className="max-w-xl">
-            <h2 className="!mb-4 !text-2xl md:!text-3xl">Our Story &amp; Mission</h2>
-            <p className="mb-3 text-sm leading-7 text-slate-600 sm:text-base">
-              Established in 1998 A.D., REED Model Secondary School &amp; College is a co-educational institution in Swoyambhu, Kathmandu.
+    <Section alt className="!py-14">
+      <div className="grid overflow-hidden rounded-xl border border-line bg-white shadow-[0_14px_38px_rgba(18,40,90,0.10)] lg:grid-cols-[1.08fr_0.92fr]">
+        <div className="flex min-h-[360px] items-center p-8 sm:min-h-[420px] sm:p-10 lg:min-h-[500px] lg:p-12">
+          <div className="w-full">
+            <h2 className="!mb-4 !text-3xl font-extrabold tracking-[-0.04em] sm:!text-4xl">
+              Our Story &amp; <span className="hero-heading-highlight hero-futures">Mission</span>
+            </h2>
+            <p className="mb-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-slate-500 sm:text-sm">
+              <Sprout size={16} aria-hidden="true" />
+              <span>REED &bull; Research and Educational Development</span>
             </p>
-            <p className="m-0 text-sm leading-7 text-slate-600 sm:text-base">
+            <p className="mb-4 text-base leading-7 text-slate-700 sm:text-[17px]">
+              Established in 1998 A.D., REED Model Secondary School &amp; College is a co&#8209;educational institution in Swoyambhu, Kathmandu.
+            </p>
+            <p className="m-0 text-base leading-7 text-slate-700 sm:text-[17px]">
               We bring together academic learning, practical experiences, and student development from early childhood through higher education.
             </p>
+            <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
+              {storyHighlights.map(([Icon, title, text]) => (
+                <li key={title} className="flex items-start gap-3 rounded-lg border border-line bg-mist/60 p-4 sm:flex-col sm:gap-3">
+                  <Icon className="mt-0.5 shrink-0 text-brand" size={20} aria-hidden="true" />
+                  <div>
+                    <h3 className="!mb-1 text-sm font-bold leading-snug text-navy">{title}</h3>
+                    <p className="m-0 text-[13px] leading-5 text-slate-600">{text}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
         <SchoolImageSlider />
@@ -177,23 +209,48 @@ export default function Home() {
 
       <SchoolStorySection />
 
-      <Section alt>
-        <h2>Why Choose REED?</h2>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{why.map(([i, t]) => <IconCard key={t} icon={i} title={t} />)}</div>
+      <Section alt className="!py-16">
+        <div className="mb-10 text-center">
+          <h2 className="!mb-3 !text-3xl sm:!text-4xl">Why Choose <span className="text-brand">REED</span>?</h2>
+          <div className="mx-auto h-1 w-14 rounded-full bg-accent" aria-hidden="true" />
+        </div>
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {why.map(([Icon, title, description], index) => (
+            <div key={title} className="min-h-[190px] rounded-xl border border-line bg-white p-5 shadow-[0_8px_24px_rgba(18,40,90,0.08)] transition duration-200 hover:-translate-y-1 hover:shadow-[0_14px_30px_rgba(18,40,90,0.12)]">
+              <span className={`mb-4 inline-flex h-11 w-11 items-center justify-center rounded-full ${whyIconStyles[index % whyIconStyles.length]}`}>
+                <Icon size={21} aria-hidden="true" />
+              </span>
+              <h3 className="!mb-0 text-base font-semibold">{title}</h3>
+              <p className="mb-0 mt-2 text-sm leading-6 text-slate-600">{description}</p>
+            </div>
+          ))}
+        </div>
+        <div className="mt-9 flex justify-center">
+          <Button to="/about" className="group !rounded-lg !bg-brand !px-6 !py-3 shadow-md transition hover:-translate-y-0.5">
+            <span className="inline-flex items-center gap-2">Discover More About Us <ArrowRight size={16} aria-hidden="true" /></span>
+          </Button>
+        </div>
       </Section>
 
       <Section>
         <h2>Academic Programmes</h2>
         <p className="mb-4 text-slate-600">Education from Nursery to Grade 12, plus Bachelor's and Master's programmes.</p>
-        <div className="grid gap-5 md:grid-cols-2">
+        <div
+          className="flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4"
+          role="region"
+          aria-label="Academic programme levels"
+          tabIndex={0}
+        >
           {[
-            [Building2, 'School', '/about', '/school.png', 'REED school'],
-            [GraduationCap, 'College', '/academics', '/college.png', 'REED college'],
-          ].map(([I, t, to, image, alt]) => (
-            <div key={t} className="card border-t-[3px] border-leaf">
+            [Building2, 'School', 'Nursery through Grade 12.', '/levels/school_level.jpeg', 'REED school', '/academics#bachelors'],
+            [GraduationCap, "Bachelor's Level", 'BBS (T.U.), BCA (T.U.) and BHM (P.U.).', '/levels/college_level.jpeg', "Bachelor's programmes at REED College", '/academics#bachelors'],
+            [GraduationCap, "Master's Level", 'MBS (T.U.).', '/levels/masters_level.jpg', "Master's programme at REED College", '/academics#masters'],
+          ].map(([I, title, description, image, alt, to]) => (
+            <div key={title} className="card flex min-w-[280px] flex-1 snap-start flex-col border-t-[3px] border-leaf">
               <img src={image} alt={alt} loading="lazy" className="h-[220px] w-full rounded-xl object-cover" />
-              <h3 className="mt-3 flex items-center gap-2"><I size={20} aria-hidden="true" /> {t}</h3>
-              <Button to={to} className="mt-2">Learn more</Button>
+              <h3 className="mt-3 flex items-center gap-2"><I size={20} aria-hidden="true" /> {title}</h3>
+              <p className="mb-4 mt-2 text-sm leading-6 text-slate-600">{description}</p>
+              <Button to={to} className="mt-auto self-start">Learn more</Button>
             </div>
           ))}
         </div>
@@ -210,7 +267,7 @@ export default function Home() {
             loading="lazy"
           />
           <img
-            src="/env2.jpg"
+            src="/env2.jpeg"
             alt="REED school grounds"
             className="h-64 w-full rounded-xl object-cover shadow-md"
             loading="lazy"
@@ -227,8 +284,24 @@ export default function Home() {
       <Section>
         <h2>Student Development</h2>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <IconCard icon={Trophy} title="Sports" accent="border-navy" /><IconCard icon={Music} title="Music and dance" accent="border-navy" />
-          <IconCard icon={Palette} title="Art and craft" accent="border-navy" /><IconCard icon={Search} title="Research and projects" accent="border-navy" />
+          {[
+            [Trophy, 'Sports'],
+            [Music, 'Music and dance'],
+            [Palette, 'Art and craft'],
+            [Search, 'Research and projects'],
+          ].map(([Icon, title]) => (
+            <Link
+              key={title}
+              to="/student-life"
+              className="group flex min-h-[112px] items-center gap-4 rounded-xl border border-line bg-white p-5 text-navy shadow-sm transition hover:-translate-y-0.5 hover:border-brand hover:shadow-md"
+            >
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-blue-50 text-brand transition group-hover:bg-brand group-hover:text-white">
+                <Icon size={21} aria-hidden="true" />
+              </span>
+              <span className="flex-1 text-[15px] font-semibold">{title}</span>
+              <ArrowRight className="shrink-0 text-slate-400 transition group-hover:translate-x-1 group-hover:text-brand" size={17} aria-hidden="true" />
+            </Link>
+          ))}
         </div>
       </Section>
 

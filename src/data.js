@@ -1,7 +1,7 @@
 // Central place for school content. Edit here, not in the pages.
 export const SITE = {
   name: 'REED Model Secondary School',
-  subtitle: 'Research in Educational Development',
+  subtitle: 'Research and Educational Development',
   address: 'Nagarjun-2, Swoyambhu, Kathmandu, Nepal',
   shortAddress: 'Swoyambhu, Kathmandu, Nepal',
   email: 'info@reedschool.edu.np',

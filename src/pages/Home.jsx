@@ -1,4 +1,5 @@
-import { ArrowDown, ArrowRight, Building2, GraduationCap, ClipboardCheck, Users, UserCheck, Target, Wrench, Ruler, Award, Wallet, Palette, Sprout, Trophy, Music, Search } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { ArrowDown, ArrowRight, Building2, GraduationCap, ClipboardCheck, Users, UserCheck, Target, Wrench, Ruler, Award, Wallet, Palette, Sprout, Trophy, Music, Search, ChevronLeft, ChevronRight } from 'lucide-react'
 import { usePageMeta } from '../components/Layout.jsx'
 import { Button, Section, IconCard } from '../components/ui.jsx'
 import EnquiryForm from '../components/EnquiryForm.jsx'
@@ -6,15 +7,110 @@ import { ContactInfo, MapEmbed } from '../components/ContactBlock.jsx'
 import { contactFields } from '../components/forms.js'
 
 const quick = [
-  [Building2, 'Established', '1998 A.D. (2054 B.S.)'],
-  [GraduationCap, 'Education', 'Nursery to Grade 12'],
-  [ClipboardCheck, 'Affiliation', 'National Examinations Board (NEB)'],
-  [Users, 'Institution', 'Co-educational'],
+  [Building2, 'Established', '1998 A.D. (2054 B.S.)', 'border-t-brand', 'bg-blue-50 text-brand'],
+  [GraduationCap, 'Education', "Playgroup to Master's Level", 'border-t-accent', 'bg-orange-50 text-accent'],
+  [ClipboardCheck, 'Affiliation', 'National Examinations Board (NEB)', 'border-t-brand', 'bg-blue-50 text-brand'],
+  [Users, 'Institution', 'Co-educational', 'border-t-accent', 'bg-orange-50 text-accent'],
 ]
 const why = [
   [UserCheck, 'Experienced Teachers'], [Target, 'Student-Centred Learning'], [Wrench, 'Practical Education'], [Ruler, 'Academic Discipline'],
   [Award, 'Scholarships'], [Wallet, 'Affordable Fee Structure'], [Palette, 'Creative Activities'], [Sprout, 'Holistic Development'],
 ]
+const schoolSlides = [
+  ['/sliders/img1.jpg', 'REED students building a robotics project'],
+  ['/sliders/img2.jpg', 'A student working on a robotics project'],
+  ['/sliders/IMG_0523.jpeg', 'REED computer laboratory'],
+]
+
+function SchoolImageSlider() {
+  const [activeSlide, setActiveSlide] = useState(0)
+  const [paused, setPaused] = useState(false)
+
+  useEffect(() => {
+    if (paused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
+    const timer = window.setInterval(() => {
+      setActiveSlide((current) => (current + 1) % schoolSlides.length)
+    }, 5000)
+    return () => window.clearInterval(timer)
+  }, [paused])
+
+  function showSlide(offset) {
+    setActiveSlide((current) => (current + offset + schoolSlides.length) % schoolSlides.length)
+  }
+
+  return (
+    <div
+      id="school-slider"
+      className="relative min-h-[300px] overflow-hidden bg-navy md:min-h-[420px]"
+      role="region"
+      aria-label="Scenes from REED Model Secondary School"
+      aria-roledescription="carousel"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+    >
+      {schoolSlides.map(([src, alt], index) => (
+        <img
+          key={src}
+          src={src}
+          alt={alt}
+          aria-hidden={index !== activeSlide}
+          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${index === activeSlide ? 'opacity-100' : 'opacity-0'}`}
+          loading={index === 0 ? 'eager' : 'lazy'}
+        />
+      ))}
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy/30 via-transparent to-navy/10" aria-hidden="true" />
+      <button
+        type="button"
+        onClick={() => showSlide(-1)}
+        aria-label="Show previous image"
+        className="absolute left-4 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-navy shadow-md transition hover:bg-white"
+      >
+        <ChevronLeft size={22} aria-hidden="true" />
+      </button>
+      <button
+        type="button"
+        onClick={() => showSlide(1)}
+        aria-label="Show next image"
+        className="absolute right-4 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-navy shadow-md transition hover:bg-white"
+      >
+        <ChevronRight size={22} aria-hidden="true" />
+      </button>
+      <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 gap-2">
+        {schoolSlides.map(([src], index) => (
+          <button
+            key={src}
+            type="button"
+            onClick={() => setActiveSlide(index)}
+            aria-label={`Show image ${index + 1} of ${schoolSlides.length}`}
+            aria-current={index === activeSlide ? 'true' : undefined}
+            className={`h-2.5 rounded-full transition-all ${index === activeSlide ? 'w-7 bg-white' : 'w-2.5 bg-white/60 hover:bg-white/90'}`}
+          />
+        ))}
+      </div>
+    </div>
+  )
+}
+
+function SchoolStorySection() {
+  return (
+    <Section alt className="!py-10">
+      <div className="grid overflow-hidden rounded-xl border border-line bg-white shadow-[0_14px_38px_rgba(18,40,90,0.10)] lg:grid-cols-2">
+        <div className="flex min-h-[300px] items-center p-8 sm:p-12">
+          <div className="max-w-xl">
+            <h2 className="!mb-4 !text-2xl md:!text-3xl">Our Story &amp; Mission</h2>
+            <p className="mb-3 text-sm leading-7 text-slate-600 sm:text-base">
+              Established in 1998 A.D., REED Model Secondary School &amp; College is a co-educational institution in Swoyambhu, Kathmandu.
+            </p>
+            <p className="m-0 text-sm leading-7 text-slate-600 sm:text-base">
+              We bring together academic learning, practical experiences, and student development from early childhood through higher education.
+            </p>
+          </div>
+        </div>
+        <SchoolImageSlider />
+      </div>
+    </Section>
+  )
+}
 
 function HeroSection() {
   return (
@@ -67,20 +163,19 @@ export default function Home() {
 
       <Section id="school-facts" alt className="!py-8">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {quick.map(([Icon, a, b]) => (
-            <div key={a} className="card border-t-4 border-t-leaf text-center"><Icon className="mx-auto mb-2 text-navy" aria-hidden="true" /><span className="text-sm font-medium uppercase tracking-wide text-slate-500">{a}</span><b className="mt-1 block text-navy">{b}</b></div>
+          {quick.map(([Icon, label, value, border, iconStyle]) => (
+            <div key={label} className={`card flex h-full min-h-[150px] flex-col items-start !rounded-lg !border-t-[3px] !p-6 text-left ${border}`}>
+              <span className={`mb-2 inline-flex h-10 w-10 items-center justify-center rounded-md ${iconStyle}`}>
+                <Icon size={18} aria-hidden="true" />
+              </span>
+              <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-500">{label}</span>
+              <b className="mt-1 block text-base leading-snug text-slate-900">{value}</b>
+            </div>
           ))}
         </div>
       </Section>
 
-      <Section>
-        <div className="max-w-3xl">
-          <h2>Welcome to REED</h2>
-          <p>REED (Research in Educational Development) Model Secondary School is a private, co-educational school in Swoyambhu, Kathmandu. It was established in 1998 A.D. by experienced education professionals and focuses on academic excellence, practical learning and the overall development of students.</p>
-          <Button to="/about">Learn More</Button>
-          <div className="mt-5"><img src="/welcome.png" alt="Welcome to REED Model Secondary School" className="min-h-[170px] w-full rounded-xl border border-line object-cover" loading="lazy" /></div>
-        </div>
-      </Section>
+      <SchoolStorySection />
 
       <Section alt>
         <h2>Why Choose REED?</h2>
@@ -158,7 +253,7 @@ export default function Home() {
           <div className="card border-0 p-6 shadow-[0_18px_50px_rgba(18,40,90,0.10)] sm:p-8">
             <h3 className="mb-1 text-xl">Send us a message</h3>
             <p className="mb-5 text-sm text-slate-600">Fill in the form and we’ll be happy to help.</p>
-            <EnquiryForm fields={contactFields} submitLabel="Send Message" showIntegrationNote={false} />
+            <EnquiryForm fields={contactFields} submitLabel="Send Message" />
           </div>
         </div>
       </Section>

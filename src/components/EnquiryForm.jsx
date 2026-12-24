@@ -1,9 +1,10 @@
 import { useState } from 'react'
 
-// Reusable validated form. Pass a `fields` config. Not connected to a server.
-export default function EnquiryForm({ fields, submitLabel, showIntegrationNote = true }) {
+const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mgayppky'
+
+export default function EnquiryForm({ fields, submitLabel }) {
   const [errors, setErrors] = useState({})
-  const [status, setStatus] = useState(null) // null | 'ok' | 'error'
+  const [status, setStatus] = useState(null)
 
   function validate(data) {
     const e = {}
@@ -16,26 +17,42 @@ export default function EnquiryForm({ fields, submitLabel, showIntegrationNote =
     return e
   }
 
-  function onSubmit(ev) {
+  async function onSubmit(ev) {
     ev.preventDefault()
     const form = ev.currentTarget
     const data = Object.fromEntries(new FormData(form))
     const e = validate(data)
     setErrors(e)
     if (Object.keys(e).length) {
-      setStatus('error')
+      setStatus('invalid')
       setTimeout(() => form.querySelector('[aria-invalid="true"]')?.focus(), 0)
       return
     }
-    // INTEGRATION POINT: send `data` to your backend, email service or form provider here.
-    console.log('Form data (not sent anywhere):', data)
-    setStatus('ok')
-    form.reset()
+
+    setStatus('sending')
+    try {
+      const response = await fetch(FORMSPREE_ENDPOINT, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { Accept: 'application/json' },
+      })
+      if (!response.ok) {
+        console.error(`Formspree rejected the form submission (${response.status} ${response.statusText}).`)
+        setStatus('error')
+        return
+      }
+      setErrors({})
+      setStatus('success')
+      form.reset()
+    } catch (error) {
+      console.error('Failed to send the form submission to Formspree.', error)
+      setStatus('error')
+    }
   }
 
   const input = 'w-full rounded border border-slate-300 bg-white p-2.5 text-slate-800'
   return (
-    <form onSubmit={onSubmit} noValidate>
+    <form action={FORMSPREE_ENDPOINT} method="POST" onSubmit={onSubmit} noValidate>
       {fields.map((f) => (
         <div key={f.id} className="mt-3">
           <label htmlFor={f.id} className="mb-1 block text-sm font-medium">{f.label}{f.required && ' *'}</label>
@@ -52,12 +69,14 @@ export default function EnquiryForm({ fields, submitLabel, showIntegrationNote =
           {errors[f.id] && <p className="mt-1 text-xs text-red-700">{errors[f.id]}</p>}
         </div>
       ))}
-      <button type="submit" className="mt-4 rounded bg-brand px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-700">{submitLabel}</button>
+      <button type="submit" disabled={status === 'sending'} className="mt-4 rounded bg-brand px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60">
+        {status === 'sending' ? 'Sending…' : submitLabel}
+      </button>
       <div role="status" aria-live="polite">
-        {status === 'ok' && <p className="mt-3 rounded border border-green-300 bg-green-50 p-3 text-sm text-green-900">Thank you. Your details passed validation. This form is not connected to a server yet, so nothing has been sent.</p>}
-        {status === 'error' && <p className="mt-3 rounded border border-red-300 bg-red-50 p-3 text-sm text-red-900">Please fix the highlighted fields and try again.</p>}
+        {status === 'success' && <p className="mt-3 rounded border border-green-300 bg-green-50 p-3 text-sm text-green-900">Thank you. Your message has been sent.</p>}
+        {status === 'invalid' && <p className="mt-3 rounded border border-red-300 bg-red-50 p-3 text-sm text-red-900">Please fix the highlighted fields and try again.</p>}
+        {status === 'error' && <p className="mt-3 rounded border border-red-300 bg-red-50 p-3 text-sm text-red-900">We couldn’t send your message. Please try again later.</p>}
       </div>
-      {showIntegrationNote && <p className="mt-2 text-xs text-slate-500">Integration point: connect this form to email or a backend API in EnquiryForm.jsx.</p>}
     </form>
   )
 }

@@ -69,3 +69,203 @@
   .hero-badge, .hero-heading, .hero-description, .hero-actions { animation: none; }
   .hero-background { animation: none; }
 }
+
+.vision-mission-card {
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity 1100ms ease-out, transform 1100ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.vision-mission-card:nth-child(2) {
+  transition-delay: 180ms;
+}
+
+.vision-mission-card.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vision-mission-card {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+.about-hover-card {
+  transition: transform 350ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 350ms ease-out;
+  will-change: transform;
+}
+
+.values-rise-card {
+  opacity: 0;
+  transform: translateY(48px);
+  transition: opacity 1100ms ease-out,
+    transform 1100ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 350ms ease-out;
+}
+
+.values-rise-card:nth-child(2) {
+  transition-delay: 180ms, 180ms, 0ms;
+}
+
+.values-rise-card:nth-child(3) {
+  transition-delay: 360ms, 360ms, 0ms;
+}
+
+.values-rise-card.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (hover: hover) {
+  .about-hover-card:hover {
+    transform: translateY(-8px) scale(1.015);
+    box-shadow: 0 16px 35px rgba(18, 40, 90, 0.14);
+  }
+
+  .vision-mission-card.about-hover-card.is-visible:hover {
+    transform: translateY(-8px) scale(1.015);
+  }
+
+  .values-rise-card.is-visible:hover {
+    transform: translateY(-8px) scale(1.015);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-hover-card {
+    transition: none;
+  }
+
+  .about-hover-card:hover,
+  .vision-mission-card.about-hover-card.is-visible:hover,
+  .values-rise-card.is-visible,
+  .values-rise-card.is-visible:hover {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.board-member-card {
+  overflow: hidden;
+  border: 1px solid #dbe3ef;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(18, 40, 90, 0.055);
+  transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 300ms ease-out;
+}
+
+.board-members-backdrop {
+  padding: clamp(16px, 3vw, 32px);
+  border-radius: 20px;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.38)),
+    url('/boardmember_bg.jpg') center / cover no-repeat;
+}
+
+.board-member-card-featured {
+  width: min(100%, 340px);
+  border-top: 3px solid #2e8b57;
+  box-shadow: 0 12px 30px rgba(18, 40, 90, 0.09);
+  transform-origin: center;
+  animation: chairman-card-zoom 4.5s ease-in-out infinite alternate;
+}
+
+.board-member-chairman-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-bottom: 1px solid #edf1f7;
+}
+
+.board-member-card-featured .board-member-info {
+  min-height: 112px;
+}
+
+.board-member-card-featured .board-member-info h3 {
+  font-size: 20px;
+}
+
+.board-member-photo {
+  aspect-ratio: 4 / 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #94a3b8;
+  background: transparent;
+  border-bottom: 1px solid #edf1f7;
+}
+
+.board-member-photo-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center top;
+  border-bottom: 1px solid #edf1f7;
+}
+
+.board-member-photo span {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.board-member-info {
+  min-height: 104px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 18px 16px;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.board-member-info h3 {
+  margin: 0 0 6px;
+  color: #102653;
+  font-size: 17px;
+  line-height: 1.35;
+}
+
+.board-member-info p {
+  margin: 0;
+  color: #2e8b57;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+@media (hover: hover) {
+  .board-member-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 32px rgba(18, 40, 90, 0.12);
+  }
+
+}
+
+@keyframes chairman-card-zoom {
+  from { scale: 1; }
+  to { scale: 1.025; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .board-member-card {
+    transition: none;
+  }
+
+  .board-member-card:hover {
+    transform: none;
+  }
+
+  .board-member-card-featured {
+    animation: none;
+  }
+}

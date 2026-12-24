@@ -1,21 +1,63 @@
-import { Check, Lightbulb, BadgeCheck, Laptop } from 'lucide-react'
+import { Check, Lightbulb, BadgeCheck, Laptop, UserRound } from 'lucide-react'
+import { useEffect, useRef } from 'react'
 import { usePageMeta } from '../components/Layout.jsx'
 import { Section, PageHeader, Placeholder, IconCard } from '../components/ui.jsx'
 import { OBJECTIVES } from '../data.js'
 
+const BOARD_MEMBERS = [
+  { name: 'Mach Raj Maharjan', post: 'Chairman', image: '/mach%20raj%20maharjan.jpeg' },
+  { name: 'Dhurba Raj Nepal', post: 'Director', image: '/dhuraba%20raj%20nepal.jpeg' },
+  { name: 'Er. Laxman Devkota', post: 'Director', image: '/Er.%20Laxman%20devkota.jpeg' },
+  { name: 'Shiva Bahadur Khadka', post: 'Director', image: '/shiva%20bahadur%20khadka.jpeg' },
+  { name: 'Maheswor Sharma', post: 'Director', image: '/maheswor%20sharma.jpeg' },
+  { name: 'Harihar Nepal', post: 'Director', image: '/harihar%20nepal.jpeg' },
+  { name: 'Bal Bahadur Dura', post: 'Director', image: '/bal%20bahadur%20dura.jpeg' },
+  { name: 'Parmila Adhikari', post: 'Director' },
+  { name: 'Thir Lal Pandey', post: 'Director / Academic Advisor', image: '/thir%20lal%20pandey.jpeg' },
+]
+
 export default function About() {
   usePageMeta('About Us', 'About REED Model Secondary School: history, vision, mission, values and objectives.')
+  const visionCardRef = useRef(null)
+  const missionCardRef = useRef(null)
+  const valuesGridRef = useRef(null)
+
+  useEffect(() => {
+    const cards = [visionCardRef.current, missionCardRef.current].filter(Boolean)
+    const valueCards = valuesGridRef.current
+      ? Array.from(valuesGridRef.current.children)
+      : []
+    const animatedCards = [...cards, ...valueCards]
+    if (!animatedCards.length) return undefined
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible')
+          } else {
+            entry.target.classList.remove('is-visible')
+          }
+        })
+      },
+      { threshold: 0.15 }
+    )
+
+    animatedCards.forEach((card) => observer.observe(card))
+    return () => observer.disconnect()
+  }, [])
+
   return (
     <>
-      <PageHeader title="About Us" text="Who we are and what we believe in." />
+      <PageHeader title="About Us" text="Who we are and what we believe in." showAccentBorder={false} backgroundClass="bg-[#e8edf6]" />
       <Section>
         <div className="grid gap-8 lg:grid-cols-[1.4fr_1fr]">
           <div>
             <h2>About REED Model Secondary School</h2>
-            <p>REED (Research in Educational Development) Model Secondary School was established in 1998 A.D. (2054 B.S.) as a private educational institution in Swoyambhu, Kathmandu, Nepal. The school is affiliated with the National Examinations Board (NEB) and approved by the Ministry of Education.</p>
-            <p>The school is the result of the dedicated efforts of experienced, qualified and eminent education professionals and academic leaders. It is a co-educational institution focused on academic excellence, practical learning and the overall development of students.</p>
-            <p>REED provides education from Nursery to Grade 12 in a welcoming and disciplined academic environment. With experienced teachers, suitable infrastructure and modern teaching methods, it aims to make learning engaging, practical and meaningful.</p>
-            <p>Co-curricular and extracurricular activities help students develop creativity, confidence, teamwork and independent thinking.</p>
+            <p className="text-justify">REED (Research in Educational Development) Model Secondary School was established in 1998 A.D. (2054 B.S.) as a private educational institution in Swoyambhu, Kathmandu, Nepal. The school is affiliated with the National Examinations Board (NEB) and approved by the Ministry of Education.</p>
+            <p className="text-justify">The school is the result of the dedicated efforts of experienced, qualified and eminent education professionals and academic leaders. It is a co-educational institution focused on academic excellence, practical learning and the overall development of students.</p>
+            <p className="text-justify">REED provides education from Nursery to Grade 12 in a welcoming and disciplined academic environment. With experienced teachers, suitable infrastructure and modern teaching methods, it aims to make learning engaging, practical and meaningful.</p>
+            <p className="text-justify">Co-curricular and extracurricular activities help students develop creativity, confidence, teamwork and independent thinking.</p>
           </div>
           <img
             src="/welcome.png"
@@ -27,17 +69,54 @@ export default function About() {
       </Section>
       <Section alt id="vision">
         <div className="grid gap-5 md:grid-cols-2">
-          <div className="card border-t-[3px] border-navy"><h2>Our Vision</h2><p>To nurture creative, confident and responsible learners through quality education, practical experiences and an environment that encourages independent thinking.</p></div>
-          <div className="card border-t-[3px] border-leaf"><h2>Our Mission</h2><p>To provide accessible, student-centred education that combines academic excellence, practical learning, discipline and extracurricular activities while supporting the individual potential of every student.</p></div>
+          <div ref={visionCardRef} className="card about-hover-card vision-mission-card border-t-[3px] border-navy"><h2>Our Vision</h2><p>To nurture creative, confident and responsible learners through quality education, practical experiences and an environment that encourages independent thinking.</p></div>
+          <div ref={missionCardRef} className="card about-hover-card vision-mission-card border-t-[3px] border-leaf"><h2>Our Mission</h2><p>To provide accessible, student-centred education that combines academic excellence, practical learning, discipline and extracurricular activities while supporting the individual potential of every student.</p></div>
         </div>
-        <p className="mt-3 text-xs text-slate-500">Presented from the school's stated educational values. Replace with official statements if the school has them.</p>
       </Section>
       <Section id="values">
         <h2>Our Values</h2>
-        <div className="grid gap-4 md:grid-cols-3">
-          <IconCard icon={Lightbulb} title="Practical education" text="Fosters creativity and independent learning." />
-          <IconCard icon={BadgeCheck} title="Quality with attention" text="Quality-focused education with individual attention." />
-          <IconCard icon={Laptop} title="Infrastructure and technology" text="Appropriate infrastructure and technology for effective teaching and learning." />
+        <div ref={valuesGridRef} className="grid gap-4 md:grid-cols-3">
+          <IconCard icon={Lightbulb} title="Practical education" text="Fosters creativity and independent learning." className="about-hover-card values-rise-card" />
+          <IconCard icon={BadgeCheck} title="Quality with attention" text="Quality-focused education with individual attention." className="about-hover-card values-rise-card" />
+          <IconCard icon={Laptop} title="Infrastructure and technology" text="Appropriate infrastructure and technology for effective teaching and learning." className="about-hover-card values-rise-card" />
+        </div>
+        <div className="mt-14">
+          <h2>Board Members</h2>
+          <div className="board-members-backdrop">
+            <div className="mb-6 flex justify-center">
+              {BOARD_MEMBERS.filter((member) => member.post === 'Chairman').map((member) => (
+                <article key={member.name} className="board-member-card board-member-card-featured">
+                  <img
+                    src={member.image}
+                    alt={member.name}
+                    className="board-member-chairman-photo"
+                  />
+                  <div className="board-member-info">
+                    <h3>{member.name}</h3>
+                    <p>{member.post}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {BOARD_MEMBERS.filter((member) => member.post !== 'Chairman').map((member) => (
+                <article key={member.name} className="board-member-card">
+                  {member.image ? (
+                    <img src={member.image} alt={member.name} className="board-member-photo-image" loading="lazy" />
+                  ) : (
+                    <div className="board-member-photo" role="img" aria-label={`Photo placeholder for ${member.name}`}>
+                      <UserRound size={54} strokeWidth={1.4} aria-hidden="true" />
+                      <span>Photo</span>
+                    </div>
+                  )}
+                  <div className="board-member-info">
+                    <h3>{member.name}</h3>
+                    <p>{member.post}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
         </div>
         <h2 className="mt-10">Our Objectives</h2>
         <ul className="gap-x-9 md:columns-2">

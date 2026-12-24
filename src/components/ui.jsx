@@ -21,9 +21,9 @@ export function Section({ id, alt, className = '', children }) {
   )
 }
 
-export function PageHeader({ title, text }) {
+export function PageHeader({ title, text, showAccentBorder = true, backgroundClass = 'bg-mist' }) {
   return (
-    <div className="bg-mist border-b-[3px] border-leaf py-9">
+    <div className={`${backgroundClass} ${showAccentBorder ? 'border-b-[3px] border-leaf' : ''} py-9`}>
       <div className="wrap">
         <h1>{title}</h1>
         <p className="text-slate-600">{text}</p>
@@ -44,9 +44,9 @@ export function Placeholder({ label, className = 'min-h-[170px]' }) {
   )
 }
 
-export function IconCard({ icon: Icon, title, text, accent = 'border-leaf' }) {
+export function IconCard({ icon: Icon, title, text, accent = 'border-leaf', className = '' }) {
   return (
-    <div className={`card border-t-[3px] ${accent}`}>
+    <div className={`card border-t-[3px] ${accent} ${className}`}>
       <Icon className="mb-2 text-navy" size={26} aria-hidden="true" />
       <h3>{title}</h3>
       {text && <p className="m-0 text-slate-600">{text}</p>}

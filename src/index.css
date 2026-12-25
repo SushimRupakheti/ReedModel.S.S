@@ -164,7 +164,7 @@
   border-radius: 20px;
   background:
     linear-gradient(rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.38)),
-    url('/boardmember_bg.jpg') center / cover no-repeat;
+    url('/board%20members/board_bg2.jpg') center / cover no-repeat;
 }
 
 .board-member-card-featured {

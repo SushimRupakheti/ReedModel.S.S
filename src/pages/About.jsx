@@ -5,15 +5,15 @@ import { Section, PageHeader, Placeholder, IconCard } from '../components/ui.jsx
 import { OBJECTIVES } from '../data.js'
 
 const BOARD_MEMBERS = [
-  { name: 'Mach Raj Maharjan', post: 'Chairman', image: '/mach%20raj%20maharjan.jpeg' },
-  { name: 'Dhurba Raj Nepal', post: 'Director', image: '/dhuraba%20raj%20nepal.jpeg' },
-  { name: 'Er. Laxman Devkota', post: 'Director', image: '/Er.%20Laxman%20devkota.jpeg' },
-  { name: 'Shiva Bahadur Khadka', post: 'Director', image: '/shiva%20bahadur%20khadka.jpeg' },
-  { name: 'Maheswor Sharma', post: 'Director', image: '/maheswor%20sharma.jpeg' },
-  { name: 'Harihar Nepal', post: 'Director', image: '/harihar%20nepal.jpeg' },
-  { name: 'Bal Bahadur Dura', post: 'Director', image: '/bal%20bahadur%20dura.jpeg' },
-  { name: 'Parmila Adhikari', post: 'Director' },
-  { name: 'Thir Lal Pandey', post: 'Director / Academic Advisor', image: '/thir%20lal%20pandey.jpeg' },
+  { name: 'Mach Raj Maharjan', post: 'Chairman', image: '/board%20members/mach%20raj%20maharjan.jpeg' },
+  { name: 'Dhurba Raj Nepal', post: 'Director', image: '/board%20members/dhuraba%20raj%20nepal.jpeg' },
+  { name: 'Er. Laxman Devkota', post: 'Director', image: '/board%20members/Er.%20Laxman%20devkota.jpeg' },
+  { name: 'Shiva Bahadur Khadka', post: 'Director', image: '/board%20members/shiva%20bahadur%20khadka.jpeg' },
+  { name: 'Maheswor Sharma', post: 'Director', image: '/board%20members/maheswor%20sharma.jpeg' },
+  { name: 'Harihar Nepal', post: 'Director', image: '/board%20members/harihar%20nepal.jpeg' },
+  { name: 'Bal Bahadur Dura', post: 'Director', image: '/board%20members/bal%20bahadur%20dura.jpeg' },
+  { name: 'Pramila Adhikari', post: 'Director', image: '/board%20members/pramila%20adhikari.jpeg' },
+  { name: 'Thir Lal Pandey', post: 'Director / Academic Advisor', image: '/board%20members/thir%20lal%20pandey.jpeg' },
 ]
 
 export default function About() {

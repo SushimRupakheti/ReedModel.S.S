@@ -294,3 +294,153 @@
     animation: none;
   }
 }
+
+.school-home-backdrop {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(135deg, #f5f8ff 0%, #edf4ff 52%, #f7faff 100%);
+}
+
+.school-home-backdrop::before {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 34% 15% at 0% 0%, rgba(255, 218, 183, 0.62), transparent 90%),
+    radial-gradient(ellipse 38% 18% at 100% 5%, rgba(204, 224, 255, 0.82), transparent 90%),
+    radial-gradient(ellipse 35% 16% at 0% 62%, rgba(209, 228, 255, 0.58), transparent 90%),
+    radial-gradient(ellipse 40% 19% at 100% 74%, rgba(203, 224, 255, 0.62), transparent 90%),
+    radial-gradient(ellipse 30% 14% at 100% 100%, rgba(255, 222, 190, 0.62), transparent 90%);
+  content: '';
+  pointer-events: none;
+}
+
+.school-doodle-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.school-doodle {
+  position: absolute;
+  fill: none;
+  color: #8db4f2;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+  opacity: 0.48;
+}
+
+.school-doodle-cap {
+  top: 10%;
+  right: 2%;
+  width: clamp(54px, 7vw, 92px);
+}
+
+.school-doodle-pencil-left {
+  top: 40.5%;
+  left: 1%;
+  width: clamp(42px, 5vw, 68px);
+  transform: rotate(-8deg);
+}
+
+.school-doodle-book {
+  top: 59%;
+  right: 1%;
+  width: clamp(76px, 9vw, 120px);
+}
+
+.school-doodle-atom {
+  bottom: 5%;
+  left: 4%;
+  width: clamp(58px, 7vw, 92px);
+}
+
+.school-doodle-pencil-right {
+  right: 2%;
+  bottom: 18%;
+  width: clamp(44px, 5.5vw, 74px);
+  transform: rotate(12deg);
+}
+
+.school-dot-field {
+  position: absolute;
+  width: 76px;
+  height: 68px;
+  background-image: radial-gradient(circle, rgba(125, 170, 244, 0.62) 1.4px, transparent 1.7px);
+  background-size: 14px 14px;
+  opacity: 0.58;
+}
+
+.school-dot-field-top-left {
+  top: 13%;
+  left: 1%;
+}
+
+.school-dot-field-top-right {
+  top: 0;
+  right: 5%;
+}
+
+.school-dot-field-bottom-left {
+  bottom: 0;
+  left: 0;
+}
+
+.school-dot-field-bottom-right {
+  right: 1%;
+  bottom: 14%;
+}
+
+.school-dot-field-why {
+  top: 40%;
+  right: 1%;
+}
+
+.school-dot-field-environment {
+  top: 58.5%;
+  right: 1%;
+}
+
+@media (max-width: 767px) {
+  .school-home-backdrop::before {
+    background:
+      radial-gradient(ellipse 60% 10% at 0% 0%, rgba(255, 218, 183, 0.48), transparent 90%),
+      radial-gradient(ellipse 65% 12% at 100% 100%, rgba(204, 224, 255, 0.7), transparent 90%);
+  }
+
+  .school-doodle-atom,
+  .school-doodle-pencil-right {
+    display: none;
+  }
+
+  .school-doodle-pencil-left {
+    top: 50.5%;
+    left: -12px;
+    width: 48px;
+  }
+
+  .school-doodle-book {
+    top: 62.5%;
+    right: -14px;
+    width: 74px;
+  }
+
+  .school-dot-field-why {
+    top: 50%;
+    right: 0;
+  }
+
+  .school-dot-field-environment {
+    top: 61.5%;
+    right: 0;
+  }
+
+  .school-dot-field {
+    opacity: 0.35;
+  }
+}

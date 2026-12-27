@@ -8,11 +8,15 @@ import { ContactInfo, MapEmbed } from '../components/ContactBlock.jsx'
 import { contactFields } from '../components/forms.js'
 
 const quick = [
-  [Building2, 'Established', '1998 A.D. (2054 B.S.)', 'border-t-brand', 'bg-blue-50 text-brand'],
-  [GraduationCap, 'Education', "Playgroup to Master's Level", 'border-t-accent', 'bg-orange-50 text-accent'],
-  [ClipboardCheck, 'Affiliation', 'National Examinations Board (NEB)', 'border-t-brand', 'bg-blue-50 text-brand'],
-  [Users, 'Institution', 'Co-educational', 'border-t-accent', 'bg-orange-50 text-accent'],
+  [Building2, 'Established', '1998 A.D.', '(2054 B.S.)', 'blue'],
+  [GraduationCap, 'Education', "Playgroup to Master's Level", '', 'orange'],
+  [ClipboardCheck, 'Affiliation', 'National Examinations Board (NEB)', '', 'blue'],
+  [Users, 'Institution', 'Co-educational', '', 'orange'],
 ]
+const quickCardStyles = {
+  blue: ['before:from-blue-100/90', 'bg-blue-100 text-blue-700', 'border-b-blue-700', 'bg-blue-500'],
+  orange: ['before:from-orange-100/90', 'bg-orange-100 text-orange-600', 'border-b-orange-500', 'bg-orange-500'],
+}
 const why = [
   [UserCheck, 'Experienced Teachers', 'Learn with guidance from experienced, dedicated educators.'],
   [Target, 'Student-Centred Learning', "Learning shaped around each student's needs and potential."],
@@ -65,7 +69,7 @@ function SchoolImageSlider() {
   return (
     <div
       id="school-slider"
-      className="relative min-h-[300px] overflow-hidden bg-navy md:min-h-[420px] lg:min-h-[560px]"
+      className="relative min-h-[300px] overflow-hidden bg-navy md:min-h-[420px] lg:min-h-[600px]"
       role="region"
       aria-label="Scenes from REED Model Secondary School"
       aria-roledescription="carousel"
@@ -137,32 +141,68 @@ function EnvironmentReel() {
   )
 }
 
+function SchoolBackdrop() {
+  return (
+    <div className="school-doodle-layer" aria-hidden="true">
+      <div className="school-dot-field school-dot-field-top-left" />
+      <div className="school-dot-field school-dot-field-top-right" />
+      <div className="school-dot-field school-dot-field-bottom-left" />
+      <div className="school-dot-field school-dot-field-bottom-right" />
+      <div className="school-dot-field school-dot-field-why" />
+      <div className="school-dot-field school-dot-field-environment" />
+      <svg className="school-doodle school-doodle-cap" viewBox="0 0 64 64" fill="none">
+        <path d="m5 22 27-14 27 14-27 14L5 22Z" />
+        <path d="M16 28v11c9 7 23 7 32 0V28" />
+        <path d="M59 22v18" />
+        <circle cx="59" cy="44" r="2.5" />
+      </svg>
+      <svg className="school-doodle school-doodle-pencil-left" viewBox="0 0 64 64" fill="none">
+        <path d="m12 48 32-32 9 9-32 32-12 3 3-12Z" />
+        <path d="m38 22 9 9M12 48l9 9" />
+      </svg>
+      <svg className="school-doodle school-doodle-book" viewBox="0 0 96 64" fill="none">
+        <path d="M48 18C36 7 20 7 5 12v38c17-5 31-4 43 7 12-11 26-12 43-7V12C76 7 60 7 48 18Z" />
+        <path d="M48 18v39M14 21c10-3 19-2 27 3M14 31c10-3 19-2 27 3M82 21c-10-3-19-2-27 3M82 31c-10-3-19-2-27 3" />
+      </svg>
+      <svg className="school-doodle school-doodle-atom" viewBox="0 0 64 64" fill="none">
+        <ellipse cx="32" cy="32" rx="26" ry="10" />
+        <ellipse cx="32" cy="32" rx="26" ry="10" transform="rotate(60 32 32)" />
+        <ellipse cx="32" cy="32" rx="26" ry="10" transform="rotate(120 32 32)" />
+        <circle cx="32" cy="32" r="3" />
+      </svg>
+      <svg className="school-doodle school-doodle-pencil-right" viewBox="0 0 64 64" fill="none">
+        <path d="m12 48 32-32 9 9-32 32-12 3 3-12Z" />
+        <path d="m38 22 9 9M12 48l9 9" />
+      </svg>
+    </div>
+  )
+}
+
 function SchoolStorySection() {
   return (
-    <Section alt className="!py-14">
+    <Section alt className="relative z-10 !bg-transparent !py-14 lg:[&>.wrap]:px-6">
       <div className="grid overflow-hidden rounded-xl border border-line bg-white shadow-[0_14px_38px_rgba(18,40,90,0.10)] lg:grid-cols-[1.08fr_0.92fr]">
-        <div className="flex min-h-[360px] items-center p-8 sm:min-h-[420px] sm:p-10 lg:min-h-[560px] lg:p-12">
-          <div className="w-full">
-            <h2 className="!mb-4 !text-3xl font-extrabold tracking-[-0.04em] sm:!text-4xl">
-              Our Story &amp; <span className="hero-heading-highlight hero-futures">Mission</span>
-            </h2>
-            <p className="mb-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-slate-500 sm:text-sm">
-              <Sprout size={16} aria-hidden="true" />
-              <span>REED &bull; Research and Educational Development</span>
+        <div className="flex min-h-[360px] items-center p-8 sm:min-h-[420px] sm:p-10 lg:min-h-[600px] lg:items-stretch lg:p-12">
+          <div className="w-full lg:flex lg:flex-col lg:justify-center lg:gap-7">
+            <div>
+              <h2 className="!mb-2 !text-3xl font-extrabold tracking-[-0.04em] sm:!text-4xl lg:!text-[38px]">
+                Our Story &amp; <span className="hero-heading-highlight hero-futures">Mission</span>
+              </h2>
+              <p className="mb-0 inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500 sm:text-[13px]">
+                <Sprout size={16} aria-hidden="true" />
+                <span>REED &bull; Research and Educational Development</span>
+              </p>
+            </div>
+            <p className="mb-0 text-justify text-base leading-[1.65] text-slate-700 sm:text-[17px] lg:text-[18px]">
+               Established in 1998 A.D., REED Model Secondary School &amp; College is a co-educational institution located in Swoyambhu, Kathmandu. With a commitment to quality education, the school provides a supportive learning environment that encourages academic excellence, creativity, and discipline. It combines classroom learning, practical experiences, and research-based education to support students' overall development. From early childhood to higher education, REED aims to nurture knowledgeable, confident, and responsible individuals prepared for the future.
             </p>
-            <p className="mb-4 text-base leading-7 text-slate-700 sm:text-[17px]">
-              Established in 1998 A.D., REED Model Secondary School &amp; College is a co&#8209;educational institution in Swoyambhu, Kathmandu.
-            </p>
-            <p className="m-0 text-base leading-7 text-slate-700 sm:text-[17px]">
-              We bring together academic learning, practical experiences, and student development from early childhood through higher education.
-            </p>
-            <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <ul className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-3 lg:mt-0">
               {storyHighlights.map(([Icon, title, text]) => (
-                <li key={title} className="flex items-start gap-3 rounded-lg border border-line bg-mist/60 p-4 sm:flex-col sm:gap-3">
+                <li key={title} className="flex items-start gap-3 rounded-lg border border-line bg-mist/60 p-4 sm:flex-col sm:gap-3 sm:p-[18px]">
                   <Icon className="mt-0.5 shrink-0 text-brand" size={20} aria-hidden="true" />
                   <div>
-                    <h3 className="!mb-1 text-sm font-bold leading-snug text-navy">{title}</h3>
-                    <p className="m-0 text-[13px] leading-5 text-slate-600">{text}</p>
+                    <h3 className="!mb-1 text-[15px] font-bold leading-snug text-navy">{title}</h3>
+                    <p className="m-0 text-sm leading-5 text-slate-600">{text}</p>
                   </div>
                 </li>
               ))}
@@ -224,23 +264,31 @@ export default function Home() {
     <>
       <HeroSection />
 
-      <Section id="school-facts" alt className="!py-8">
+      <div className="school-home-backdrop">
+      <SchoolBackdrop />
+
+      <Section id="school-facts" alt className="relative z-10 !bg-transparent !py-8">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {quick.map(([Icon, label, value, border, iconStyle]) => (
-            <div key={label} className={`card flex h-full min-h-[150px] flex-col items-start !rounded-lg !border-t-[3px] !p-6 text-left ${border}`}>
-              <span className={`mb-2 inline-flex h-10 w-10 items-center justify-center rounded-md ${iconStyle}`}>
-                <Icon size={18} aria-hidden="true" />
-              </span>
-              <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-500">{label}</span>
-              <b className="mt-1 block text-base leading-snug text-slate-900">{value}</b>
-            </div>
-          ))}
+          {quick.map(([Icon, label, value, detail, theme]) => {
+            const [wash, iconStyle, borderStyle, lineStyle] = quickCardStyles[theme]
+            return (
+              <div key={label} className={`relative isolate flex h-full min-h-[160px] flex-col items-start overflow-hidden rounded-2xl border border-line border-b-[2px] bg-white p-4 text-left shadow-[0_8px_20px_rgba(18,40,90,0.08)] before:absolute before:-right-8 before:-top-16 before:h-44 before:w-44 before:rounded-full before:bg-gradient-to-br before:to-transparent before:content-[''] sm:min-h-[175px] sm:p-5 ${wash} ${borderStyle}`}>
+                <span className={`relative z-10 mb-2 inline-flex h-10 w-10 items-center justify-center rounded-full sm:h-11 sm:w-11 ${iconStyle}`}>
+                  <Icon size={23} strokeWidth={2.2} aria-hidden="true" />
+                </span>
+                <span className="relative z-10 text-[10px] font-bold uppercase tracking-[0.08em] text-slate-500 sm:text-xs">{label}</span>
+                <b className="relative z-10 mt-1 block text-lg font-extrabold leading-tight text-navy sm:text-xl">{value}</b>
+                {detail && <span className="relative z-10 mt-0.5 text-sm font-semibold leading-tight text-slate-500 sm:text-base">{detail}</span>}
+                <span className={`absolute bottom-4 left-4 h-1 w-10 rounded-full opacity-80 sm:left-5 ${lineStyle}`} aria-hidden="true" />
+              </div>
+            )
+          })}
         </div>
       </Section>
 
       <SchoolStorySection />
 
-      <Section alt className="!py-16">
+      <Section alt className="relative z-10 !bg-transparent !py-16">
         <div className="mb-10 text-center">
           <h2 className="!mb-3 !text-3xl sm:!text-4xl">Why Choose <span className="text-brand">REED</span>?</h2>
           <div className="mx-auto h-1 w-14 rounded-full bg-accent" aria-hidden="true" />
@@ -266,7 +314,7 @@ export default function Home() {
         </div>
       </Section>
 
-      <Section>
+      <Section className="relative z-10 bg-white">
         <h2>Academic Programmes</h2>
         <p className="mb-4 text-slate-600">Education from Nursery to Grade 12, plus Bachelor's and Master's programmes.</p>
         <div
@@ -296,13 +344,13 @@ export default function Home() {
         </div>
       </Section>
 
-      <Section alt>
+      <Section alt className="relative z-10 !bg-transparent">
         <h2>Our Learning Environment</h2>
         <p className="mb-4 text-slate-600">A spacious, peaceful and disciplined setting for learning and growing.</p>
         <EnvironmentReel />
       </Section>
 
-      <Section>
+      <Section className="relative z-10 bg-white">
         <h2>Student Development</h2>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {[
@@ -326,14 +374,14 @@ export default function Home() {
         </div>
       </Section>
 
-      <Section className="!pt-0">
+      <Section className="relative z-10 bg-white !pt-0">
         <div className="flex flex-wrap items-center justify-between gap-5 rounded-lg bg-navy p-8 text-white">
           <div><h2 className="!text-white">Scholarship and Admission</h2><p className="m-0">REED offers scholarships for deserving students and a moderate fee structure. Contact the school for details.</p></div>
           <Button to="/admissions#enquiry" variant="accent">Admission Enquiry</Button>
         </div>
       </Section>
 
-      <Section alt className="!py-20">
+      <Section alt className="relative z-10 !bg-transparent !py-20">
         <div className="mb-8 max-w-2xl">
           <span className="mb-2 inline-block text-sm font-semibold uppercase tracking-[0.16em] text-brand">Get in touch</span>
           <h2 className="mb-2">Contact REED Model Secondary School</h2>
@@ -351,6 +399,7 @@ export default function Home() {
           </div>
         </div>
       </Section>
+      </div>
     </>
   )
 }

@@ -31,6 +31,15 @@ const schoolSlides = [
   ['/sliders/img2.jpg', 'A student working on a robotics project'],
   ['/sliders/IMG_0523.jpeg', 'REED computer laboratory'],
 ]
+const environmentPhotos = [
+  ['/env1.jpg', 'REED classroom'],
+  ['/env2.jpeg', 'REED school grounds'],
+  ['/env3.jpg', 'REED students learning'],
+  ['/env4.jpeg', 'REED learning environment photo 4'],
+  ['/env5.png', 'REED learning environment photo 5'],
+  ['/env6.jpeg', 'REED learning environment photo 6'],
+  ['/env7.JPG', 'REED learning environment photo 7'],
+]
 const storyHighlights = [
   [Sprout, 'Quality of Life', 'Supportive, well-rounded student development.'],
   [Users, 'Think Tank', 'Ideas, questions, and collaboration.'],
@@ -56,7 +65,7 @@ function SchoolImageSlider() {
   return (
     <div
       id="school-slider"
-      className="relative min-h-[300px] overflow-hidden bg-navy md:min-h-[420px] lg:min-h-[500px]"
+      className="relative min-h-[300px] overflow-hidden bg-navy md:min-h-[420px] lg:min-h-[560px]"
       role="region"
       aria-label="Scenes from REED Model Secondary School"
       aria-roledescription="carousel"
@@ -106,11 +115,33 @@ function SchoolImageSlider() {
   )
 }
 
+function EnvironmentReel() {
+  return (
+    <div className="environment-reel" role="region" aria-label="REED learning environment photos" aria-roledescription="carousel">
+      <div className="environment-reel-track">
+        {[false, true].map((isDuplicate) => (
+          <div key={String(isDuplicate)} className="environment-reel-group" aria-hidden={isDuplicate}>
+            {environmentPhotos.map(([src, alt]) => (
+              <img
+                key={src}
+                src={src}
+                alt={isDuplicate ? '' : alt}
+                className="h-[210px] w-[280px] shrink-0 rounded-xl object-cover shadow-md sm:h-[250px] sm:w-[360px] lg:h-[280px] lg:w-[420px]"
+                loading="lazy"
+              />
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
 function SchoolStorySection() {
   return (
     <Section alt className="!py-14">
       <div className="grid overflow-hidden rounded-xl border border-line bg-white shadow-[0_14px_38px_rgba(18,40,90,0.10)] lg:grid-cols-[1.08fr_0.92fr]">
-        <div className="flex min-h-[360px] items-center p-8 sm:min-h-[420px] sm:p-10 lg:min-h-[500px] lg:p-12">
+        <div className="flex min-h-[360px] items-center p-8 sm:min-h-[420px] sm:p-10 lg:min-h-[560px] lg:p-12">
           <div className="w-full">
             <h2 className="!mb-4 !text-3xl font-extrabold tracking-[-0.04em] sm:!text-4xl">
               Our Story &amp; <span className="hero-heading-highlight hero-futures">Mission</span>
@@ -214,9 +245,12 @@ export default function Home() {
           <h2 className="!mb-3 !text-3xl sm:!text-4xl">Why Choose <span className="text-brand">REED</span>?</h2>
           <div className="mx-auto h-1 w-14 rounded-full bg-accent" aria-hidden="true" />
         </div>
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
           {why.map(([Icon, title, description], index) => (
-            <div key={title} className="min-h-[190px] rounded-xl border border-line bg-white p-5 shadow-[0_8px_24px_rgba(18,40,90,0.08)] transition duration-200 hover:-translate-y-1 hover:shadow-[0_14px_30px_rgba(18,40,90,0.12)]">
+            <div
+              key={title}
+              className={`min-h-[190px] rounded-xl border border-line bg-white p-5 shadow-[0_8px_24px_rgba(18,40,90,0.08)] transition duration-200 hover:-translate-y-1 hover:shadow-[0_14px_30px_rgba(18,40,90,0.12)] lg:col-span-2 ${index === 6 ? 'lg:col-start-2' : ''} ${index === 7 ? 'lg:col-start-4' : ''}`}
+            >
               <span className={`mb-4 inline-flex h-11 w-11 items-center justify-center rounded-full ${whyIconStyles[index % whyIconStyles.length]}`}>
                 <Icon size={21} aria-hidden="true" />
               </span>
@@ -226,7 +260,7 @@ export default function Home() {
           ))}
         </div>
         <div className="mt-9 flex justify-center">
-          <Button to="/about" className="group !rounded-lg !bg-brand !px-6 !py-3 shadow-md transition hover:-translate-y-0.5">
+          <Button to="/about" className="group !rounded-lg !bg-brand !px-6 !py-3 !text-white shadow-md transition hover:-translate-y-0.5">
             <span className="inline-flex items-center gap-2">Discover More About Us <ArrowRight size={16} aria-hidden="true" /></span>
           </Button>
         </div>
@@ -242,15 +276,21 @@ export default function Home() {
           tabIndex={0}
         >
           {[
-            [Building2, 'School', 'Nursery through Grade 12.', '/levels/school_level.jpeg', 'REED school', '/academics#bachelors'],
-            [GraduationCap, "Bachelor's Level", 'BBS (T.U.), BCA (T.U.) and BHM (P.U.).', '/levels/college_level.jpeg', "Bachelor's programmes at REED College", '/academics#bachelors'],
-            [GraduationCap, "Master's Level", 'MBS (T.U.).', '/levels/masters_level.jpg', "Master's programme at REED College", '/academics#masters'],
-          ].map(([I, title, description, image, alt, to]) => (
-            <div key={title} className="card flex min-w-[280px] flex-1 snap-start flex-col border-t-[3px] border-leaf">
+            [Building2, 'School', 'Early to Secondary', 'Nursery through Grade 12, supporting academic and practical growth.', '/levels/school_level.jpeg', 'REED school', '/academics#bachelors', 'bg-blue-50 text-brand'],
+            [GraduationCap, "Bachelor's Level", 'Undergraduate', 'BBS (T.U.), BCA (T.U.) and BHM (P.U.), covering business, computing, and hospitality.', '/levels/college_level.jpeg', "Bachelor's programmes at REED College", '/academics#bachelors', 'bg-violet-50 text-violet-700'],
+            [GraduationCap, "Master's Level", 'Postgraduate', 'MBS (T.U.), with advanced study in business and management.', '/levels/masters_level.jpg', "Master's programme at REED College", '/academics#masters', 'bg-emerald-50 text-emerald-700'],
+          ].map(([I, title, level, description, image, alt, to, badgeStyle]) => (
+            <div key={title} className="card group flex min-w-[280px] flex-1 snap-start flex-col !rounded-2xl !p-4 transition duration-300 hover:-translate-y-1 hover:shadow-[0_16px_34px_rgba(18,40,90,0.14)]">
               <img src={image} alt={alt} loading="lazy" className="h-[220px] w-full rounded-xl object-cover" />
-              <h3 className="mt-3 flex items-center gap-2"><I size={20} aria-hidden="true" /> {title}</h3>
-              <p className="mb-4 mt-2 text-sm leading-6 text-slate-600">{description}</p>
-              <Button to={to} className="mt-auto self-start">Learn more</Button>
+              <span className={`mb-1 mt-4 inline-flex w-fit items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${badgeStyle}`}>
+                <I size={13} aria-hidden="true" />
+                {level}
+              </span>
+              <h3 className="mt-2 flex items-center gap-2"><I className="text-navy" size={20} aria-hidden="true" /> {title}</h3>
+              <p className="mb-5 mt-1 text-sm leading-6 text-slate-600">{description}</p>
+              <Button to={to} className="mt-auto self-start !rounded-lg !px-4 !py-2">
+                <span className="inline-flex items-center gap-2">Learn more <ArrowRight size={15} aria-hidden="true" /></span>
+              </Button>
             </div>
           ))}
         </div>
@@ -259,26 +299,7 @@ export default function Home() {
       <Section alt>
         <h2>Our Learning Environment</h2>
         <p className="mb-4 text-slate-600">A spacious, peaceful and disciplined setting for learning and growing.</p>
-        <div className="grid gap-4 md:grid-cols-3">
-          <img
-            src="/env1.jpg"
-            alt="REED classroom"
-            className="h-64 w-full rounded-xl object-cover shadow-md"
-            loading="lazy"
-          />
-          <img
-            src="/env2.jpeg"
-            alt="REED school grounds"
-            className="h-64 w-full rounded-xl object-cover shadow-md"
-            loading="lazy"
-          />
-          <img
-            src="/env3.jpg"
-            alt="REED students learning"
-            className="h-64 w-full rounded-xl object-cover shadow-md"
-            loading="lazy"
-          />
-        </div>
+        <EnvironmentReel />
       </Section>
 
       <Section>

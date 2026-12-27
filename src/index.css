@@ -70,6 +70,31 @@
   .hero-background { animation: none; }
 }
 
+.environment-reel {
+  overflow: hidden;
+}
+
+.environment-reel-track {
+  display: flex;
+  width: max-content;
+  animation: environment-reel-scroll 55s linear infinite;
+}
+
+.environment-reel-group {
+  display: flex;
+  flex-shrink: 0;
+  gap: 1rem;
+  padding-right: 1rem;
+}
+
+@keyframes environment-reel-scroll {
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .environment-reel-track { animation: none; }
+}
+
 .vision-mission-card {
   opacity: 0;
   transform: translateY(36px);

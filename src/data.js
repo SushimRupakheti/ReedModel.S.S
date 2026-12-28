@@ -32,7 +32,6 @@ export const NAV = [
     { label: 'Enquiry Form', to: '/admissions#enquiry' },
     { label: 'FAQs', to: '/admissions#faq' } ] },
   { label: 'Facilities', to: '/facilities' },
-  { label: 'Student Life', to: '/student-life' },
   { label: 'Contact', to: '/contact' },
 ]
 
@@ -69,7 +68,3 @@ export const FACILITIES = [
   ['Scholarship opportunities', 'Support for deserving students.'],
 ]
 
-export const STUDENT_LIFE = [
-  'Sports and physical activities', 'Music and dance', 'Art and creativity',
-  'Project work and practical learning', 'Cultural and educational activities', 'Discipline and personal development',
-]

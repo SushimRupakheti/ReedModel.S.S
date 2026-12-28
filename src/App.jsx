@@ -5,7 +5,6 @@ import About from './pages/About.jsx'
 import Academics from './pages/Academics.jsx'
 import Admissions from './pages/Admissions.jsx'
 import Facilities from './pages/Facilities.jsx'
-import StudentLife from './pages/StudentLife.jsx'
 import Contact from './pages/Contact.jsx'
 
 export default function App() {
@@ -17,7 +16,6 @@ export default function App() {
         <Route path="academics" element={<Academics />} />
         <Route path="admissions" element={<Admissions />} />
         <Route path="facilities" element={<Facilities />} />
-        <Route path="student-life" element={<StudentLife />} />
         <Route path="contact" element={<Contact />} />
         <Route path="*" element={<Home />} />
       </Route>

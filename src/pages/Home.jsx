@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ArrowDown, ArrowRight, Building2, GraduationCap, ClipboardCheck, Users, UserCheck, Target, Wrench, Ruler, Award, Wallet, Palette, Sprout, Trophy, Music, Search, ChevronLeft, ChevronRight } from 'lucide-react'
+import { ArrowDown, ArrowRight, Building2, GraduationCap, ClipboardCheck, Users, UserCheck, Target, Wrench, Ruler, Award, Wallet, Palette, Sprout, Search, ChevronLeft, ChevronRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { usePageMeta } from '../components/Layout.jsx'
 import { Button, Section, IconCard } from '../components/ui.jsx'
@@ -350,29 +350,6 @@ export default function Home() {
         <EnvironmentReel />
       </Section>
 
-      <Section className="relative z-10 bg-white">
-        <h2>Student Development</h2>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {[
-            [Trophy, 'Sports'],
-            [Music, 'Music and dance'],
-            [Palette, 'Art and craft'],
-            [Search, 'Research and projects'],
-          ].map(([Icon, title]) => (
-            <Link
-              key={title}
-              to="/student-life"
-              className="group flex min-h-[112px] items-center gap-4 rounded-xl border border-line bg-white p-5 text-navy shadow-sm transition hover:-translate-y-0.5 hover:border-brand hover:shadow-md"
-            >
-              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-blue-50 text-brand transition group-hover:bg-brand group-hover:text-white">
-                <Icon size={21} aria-hidden="true" />
-              </span>
-              <span className="flex-1 text-[15px] font-semibold">{title}</span>
-              <ArrowRight className="shrink-0 text-slate-400 transition group-hover:translate-x-1 group-hover:text-brand" size={17} aria-hidden="true" />
-            </Link>
-          ))}
-        </div>
-      </Section>
 
       <Section className="relative z-10 bg-white !pt-0">
         <div className="flex flex-wrap items-center justify-between gap-5 rounded-lg bg-navy p-8 text-white">

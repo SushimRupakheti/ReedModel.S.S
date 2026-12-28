@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ArrowDown, ArrowRight, Building2, GraduationCap, ClipboardCheck, Users, UserCheck, Target, Wrench, Ruler, Award, Wallet, Palette, Sprout, Search, ChevronLeft, ChevronRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { usePageMeta } from '../components/Layout.jsx'
@@ -121,7 +121,7 @@ function SchoolImageSlider() {
 
 function EnvironmentReel() {
   return (
-    <div className="environment-reel" role="region" aria-label="REED learning environment photos" aria-roledescription="carousel">
+    <div className="environment-reel home-reveal" role="region" aria-label="REED learning environment photos" aria-roledescription="carousel">
       <div className="environment-reel-track">
         {[false, true].map((isDuplicate) => (
           <div key={String(isDuplicate)} className="environment-reel-group" aria-hidden={isDuplicate}>
@@ -181,7 +181,7 @@ function SchoolBackdrop() {
 function SchoolStorySection() {
   return (
     <Section alt className="relative z-10 !bg-transparent !py-14 lg:[&>.wrap]:px-6">
-      <div className="grid overflow-hidden rounded-xl border border-line bg-white shadow-[0_14px_38px_rgba(18,40,90,0.10)] lg:grid-cols-[1.08fr_0.92fr]">
+      <div className="home-reveal grid overflow-hidden rounded-xl border border-line bg-white shadow-[0_14px_38px_rgba(18,40,90,0.10)] lg:grid-cols-[1.08fr_0.92fr]">
         <div className="flex min-h-[360px] items-center p-8 sm:min-h-[420px] sm:p-10 lg:min-h-[600px] lg:items-stretch lg:p-12">
           <div className="w-full lg:flex lg:flex-col lg:justify-center lg:gap-7">
             <div>
@@ -259,20 +259,43 @@ function HeroSection() {
 }
 
 export default function Home() {
+  const homeContentRef = useRef(null)
   usePageMeta('', 'REED Model Secondary School, Swoyambhu, Kathmandu. Co-educational education from Nursery to Grade 12, established 1998 A.D.')
+
+  useEffect(() => {
+    const root = homeContentRef.current
+    if (!root || window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return undefined
+
+    const elements = root.querySelectorAll('.home-reveal')
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible')
+          observer.unobserve(entry.target)
+        }
+      })
+    }, { threshold: 0.12, rootMargin: '0px 0px -24px 0px' })
+
+    elements.forEach((element) => {
+      element.classList.add('home-reveal-ready')
+      observer.observe(element)
+    })
+    return () => observer.disconnect()
+  }, [])
+
   return (
     <>
       <HeroSection />
 
-      <div className="school-home-backdrop">
+      <div ref={homeContentRef} className="school-home-backdrop">
       <SchoolBackdrop />
 
       <Section id="school-facts" alt className="relative z-10 !bg-transparent !py-8">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {quick.map(([Icon, label, value, detail, theme]) => {
+          {quick.map(([Icon, label, value, detail, theme], index) => {
             const [wash, iconStyle, borderStyle, lineStyle] = quickCardStyles[theme]
             return (
-              <div key={label} className={`relative isolate flex h-full min-h-[160px] flex-col items-start overflow-hidden rounded-2xl border border-line border-b-[2px] bg-white p-4 text-left shadow-[0_8px_20px_rgba(18,40,90,0.08)] before:absolute before:-right-8 before:-top-16 before:h-44 before:w-44 before:rounded-full before:bg-gradient-to-br before:to-transparent before:content-[''] sm:min-h-[175px] sm:p-5 ${wash} ${borderStyle}`}>
+              <div key={label} style={{ '--home-reveal-delay': `${index * 70}ms` }} className={`home-reveal relative isolate flex h-full min-h-[160px] flex-col items-start overflow-hidden rounded-2xl border border-line border-b-[2px] bg-white p-4 text-left shadow-[0_8px_20px_rgba(18,40,90,0.08)] before:absolute before:-right-8 before:-top-16 before:h-44 before:w-44 before:rounded-full before:bg-gradient-to-br before:to-transparent before:content-[''] sm:min-h-[175px] sm:p-5 ${wash} ${borderStyle}`}>
                 <span className={`relative z-10 mb-2 inline-flex h-10 w-10 items-center justify-center rounded-full sm:h-11 sm:w-11 ${iconStyle}`}>
                   <Icon size={23} strokeWidth={2.2} aria-hidden="true" />
                 </span>
@@ -297,7 +320,8 @@ export default function Home() {
           {why.map(([Icon, title, description], index) => (
             <div
               key={title}
-              className={`min-h-[190px] rounded-xl border border-line bg-white p-5 shadow-[0_8px_24px_rgba(18,40,90,0.08)] transition duration-200 hover:-translate-y-1 hover:shadow-[0_14px_30px_rgba(18,40,90,0.12)] lg:col-span-2 ${index === 6 ? 'lg:col-start-2' : ''} ${index === 7 ? 'lg:col-start-4' : ''}`}
+              style={{ '--home-reveal-delay': `${(index % 4) * 70}ms` }}
+              className={`home-reveal min-h-[190px] rounded-xl border border-line bg-white p-5 shadow-[0_8px_24px_rgba(18,40,90,0.08)] transition duration-200 hover:-translate-y-1 hover:shadow-[0_14px_30px_rgba(18,40,90,0.12)] lg:col-span-2 ${index === 6 ? 'lg:col-start-2' : ''} ${index === 7 ? 'lg:col-start-4' : ''}`}
             >
               <span className={`mb-4 inline-flex h-11 w-11 items-center justify-center rounded-full ${whyIconStyles[index % whyIconStyles.length]}`}>
                 <Icon size={21} aria-hidden="true" />
@@ -328,7 +352,7 @@ export default function Home() {
             [GraduationCap, "Bachelor's Level", 'Undergraduate', 'BBS (T.U.), BCA (T.U.) and BHM (P.U.), covering business, computing, and hospitality.', '/levels/college_level.jpeg', "Bachelor's programmes at REED College", '/academics#bachelors', 'bg-violet-50 text-violet-700'],
             [GraduationCap, "Master's Level", 'Postgraduate', 'MBS (T.U.), with advanced study in business and management.', '/levels/masters_level.jpg', "Master's programme at REED College", '/academics#masters', 'bg-emerald-50 text-emerald-700'],
           ].map(([I, title, level, description, image, alt, to, badgeStyle]) => (
-            <div key={title} className="card group flex min-w-[280px] flex-1 snap-start flex-col !rounded-2xl !p-4 transition duration-300 hover:-translate-y-1 hover:shadow-[0_16px_34px_rgba(18,40,90,0.14)]">
+            <div key={title} className="home-reveal card group flex min-w-[280px] flex-1 snap-start flex-col !rounded-2xl !p-4 transition duration-300 hover:-translate-y-1 hover:shadow-[0_16px_34px_rgba(18,40,90,0.14)]">
               <img src={image} alt={alt} loading="lazy" className="h-[220px] w-full rounded-xl object-cover" />
               <span className={`mb-1 mt-4 inline-flex w-fit items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${badgeStyle}`}>
                 <I size={13} aria-hidden="true" />
@@ -351,25 +375,25 @@ export default function Home() {
       </Section>
 
 
-      <Section className="relative z-10 bg-white !pt-0">
-        <div className="flex flex-wrap items-center justify-between gap-5 rounded-lg bg-navy p-8 text-white">
+      <Section className="relative z-10 bg-white !py-8">
+        <div className="home-reveal flex flex-wrap items-center justify-between gap-5 rounded-lg bg-navy p-8 text-white">
           <div><h2 className="!text-white">Scholarship and Admission</h2><p className="m-0">REED offers scholarships for deserving students and a moderate fee structure. Contact the school for details.</p></div>
           <Button to="/admissions#enquiry" variant="accent">Admission Enquiry</Button>
         </div>
       </Section>
 
       <Section alt className="relative z-10 !bg-transparent !py-20">
-        <div className="mb-8 max-w-2xl">
+        <div className="home-reveal mb-8 max-w-2xl">
           <span className="mb-2 inline-block text-sm font-semibold uppercase tracking-[0.16em] text-brand">Get in touch</span>
           <h2 className="mb-2">Contact REED Model Secondary School</h2>
           <p className="m-0 text-slate-600">Have a question about admissions or school life? Reach our team or send us a message.</p>
         </div>
         <div className="grid items-start gap-6 lg:grid-cols-[0.9fr_1.1fr]">
-          <div className="space-y-5">
+          <div className="home-reveal space-y-5">
             <ContactInfo />
             <MapEmbed />
           </div>
-          <div className="card border-0 p-6 shadow-[0_18px_50px_rgba(18,40,90,0.10)] sm:p-8">
+          <div className="home-reveal card border-0 p-6 shadow-[0_18px_50px_rgba(18,40,90,0.10)] sm:p-8">
             <h3 className="mb-1 text-xl">Send us a message</h3>
             <p className="mb-5 text-sm text-slate-600">Fill in the form and we’ll be happy to help.</p>
             <EnquiryForm fields={contactFields} submitLabel="Send Message" />

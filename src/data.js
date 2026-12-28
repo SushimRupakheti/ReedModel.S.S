@@ -21,10 +21,7 @@ export const NAV = [
     { label: 'Values & Objectives', to: '/about#values' } ] },
   { label: 'Academics', to: '/academics', children: [
     { label: 'All Levels', to: '/academics' },
-    { label: '+2 Science', to: '/academics#science' },
-    { label: '+2 Management', to: '/academics#management' },
-    { label: '+2 Humanities', to: '/academics#humanities' },
-    { label: '+2 Law', to: '/academics#law' },
+    { label: '+2 Level', to: '/academics#higher-secondary' },
     { label: "Bachelor's Programmes", to: '/academics#bachelors' },
     { label: "Master's Programme", to: '/academics#masters' } ] },
   { label: 'Admissions', to: '/admissions', children: [

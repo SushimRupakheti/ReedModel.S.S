@@ -65,7 +65,7 @@ export default function Academics() {
           <Programme id="grade-1-10" icon={BookOpen} stage="School Education" badgeStyle="bg-blue-50 text-brand" name="Grade 1–10" text="School education for students from Grade 1 to Grade 10. Contact the school for programme details." image="/levels/school_level.jpeg" alt="REED school campus and students" />
         </div>
       </Section>
-      <Section alt>
+      <Section id="higher-secondary" alt>
         <h2>Grade 11 and 12 Programmes</h2>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           <Programme id="science" icon={FlaskConical} stage="Higher Secondary" badgeStyle="bg-blue-50 text-brand" name="Ten Plus Two (+2) Science" text="A science stream for students in Grade 11 and 12. Contact the school for programme details." image="/science.png" alt="Science programme at REED" />

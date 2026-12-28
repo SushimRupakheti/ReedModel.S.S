@@ -3,11 +3,10 @@ export const SITE = {
   name: 'REED Model Secondary School',
   subtitle: 'Research and Educational Development',
   address: 'Nagarjun-2, Swoyambhu, Kathmandu, Nepal',
-  shortAddress: 'Swoyambhu, Kathmandu, Nepal',
-  email: 'info@reedschool.edu.np',
+  shortAddress: 'Thulobharyang, Kathmandu, Nepal',
+  email: 'reedmodelsecondaryschool@gmail.com',
   phones: ['+977-1-4890465', '+977-1-4890499'],
-  web: 'www.reedschool.edu.np',
-  social: [{ name: 'Facebook', url: 'https://www.facebook.com/reedmodelschoolnp' }], // TODO: add official social media URLs
+  social: [{ name: 'Facebook', url: 'https://www.facebook.com/reed.home.np' }], // TODO: add official social media URLs
   mapQuery:  'REED Model Secondary School, Thulobharyang, Swoyambhu, Kathmandu, Nepal',
   // Optional: paste the Google Maps embed URL (src of the iframe) here
   mapEmbedUrl: 'https://www.google.com/maps?q=27.7217587,85.2829705&output=embed',
@@ -62,6 +61,6 @@ export const FACILITIES = [
   ['Art and craft', 'Skills and imagination through making.'],
   ['Sports and physical activities', 'Exercise, teamwork and fitness.'],
   ['Co-curricular programmes', 'Activities beyond the classroom.'],
-  ['Scholarship opportunities', 'Support for deserving students.'],
+  ['Library', 'A dedicated space for reading and study.'],
 ]
 

@@ -1,4 +1,4 @@
-import { Mail, Phone, MapPin, Globe } from 'lucide-react'
+import { Mail, Phone, MapPin } from 'lucide-react'
 import { SITE } from '../data.js'
 
 export function ContactInfo() {
@@ -12,7 +12,6 @@ export function ContactInfo() {
       <p className="m-0 flex gap-3 text-sm leading-6 text-slate-600"><MapPin size={18} className="mt-1 flex-none text-brand" aria-hidden="true" />{SITE.address}</p>
       {SITE.phones.map((p) => <p key={p} className="m-0 flex gap-3 text-sm"><Phone size={18} className="flex-none text-brand" aria-hidden="true" /><a className={a} href={`tel:${p.replace(/[^+\d]/g, '')}`}>{p}</a></p>)}
       <p className="m-0 flex gap-3 text-sm"><Mail size={18} className="flex-none text-brand" aria-hidden="true" /><a className={a} href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
-      <p className="m-0 flex gap-3 text-sm"><Globe size={18} className="flex-none text-brand" aria-hidden="true" /><a className={a} href={`http://${SITE.web}`}>{SITE.web}</a></p>
     </address>
   )
 }

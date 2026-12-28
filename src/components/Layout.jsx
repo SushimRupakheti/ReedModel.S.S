@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Outlet, Link, NavLink, useLocation } from 'react-router-dom'
-import { MapPin, Mail, Phone, Menu, X, ChevronDown, ArrowUp, Facebook, Globe } from 'lucide-react'
+import { MapPin, Mail, Phone, Menu, X, ChevronDown, ArrowUp, Facebook } from 'lucide-react'
 import { SITE, NAV } from '../data.js'
 import { Button } from './ui.jsx'
 
@@ -137,7 +137,6 @@ function Footer() {
             <p className="mb-1">{SITE.address}</p>
             {SITE.phones.map((p) => <a key={p} href={tel(p)} className={col}>{p}</a>)}
             <a href={`mailto:${SITE.email}`} className={col}>{SITE.email}</a>
-            <a href={`http://${SITE.web}`} className={`${col} inline-flex items-center gap-1`}><Globe size={14} aria-hidden="true" /> {SITE.web}</a>
             <div className="mt-2 flex gap-3"><SocialLinks /></div>
           </div>
         </div>

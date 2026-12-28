@@ -9,11 +9,25 @@ const FACILITY_IMAGES = {
   'Spacious and peaceful environment': [
     '/facilities/spacious%20and%20peaceful%20env.jpeg',
   ],
+  'Qualified and experienced teachers': [
+    '/facilities/qualified%20teachers.jpg',
+  ],
   'Student-centred classrooms': [
     '/facilities/student%20centred%20classroom.jpeg',
   ],
   'Project-based learning': [
     '/facilities/project%20based%20learning.jpeg',
+  ],
+  'Music and dance': [
+    '/facilities/music%20and%20dance.jpeg',
+    '/facilities/music%20and%20dance.jpg',
+    '/facilities/music%20and%20dance1.jpeg',
+    '/facilities/music%20and%20dance2.jpeg',
+    '/facilities/music%20and%20dance3.jpeg',
+  ],
+  'Art and craft': [
+    '/facilities/art%20and%20craft.jpeg',
+    '/facilities/art%20and%20craft1.jpeg',
   ],
   'Sports and physical activities': [
     '/facilities/sports%20and%20physical%20activ1.jpeg',
@@ -25,6 +39,9 @@ const FACILITY_IMAGES = {
   ],
   'Co-curricular programmes': [
     '/facilities/co-curricular%20program.jpeg',
+    '/facilities/co-curricular%20program1.jpeg',
+    '/facilities/co-curricular%20program2.jpeg',
+    '/facilities/co-curricular%20program3.jpeg',
   ],
 }
 
@@ -143,7 +160,7 @@ export default function Facilities() {
       <Section>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {FACILITIES.map(([t, d]) => (
-            <div key={t} className="card">
+            <div key={t} className="card facility-card">
               {FACILITY_IMAGES[t] ? <FacilityImages label={t} images={FACILITY_IMAGES[t]} /> : <Placeholder label={t} />}
               <h3 className="mt-3">{t}</h3>
               <p className="m-0 text-slate-600">{d}</p>

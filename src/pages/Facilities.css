@@ -1,6 +1,38 @@
+.facility-card {
+  min-height: 320px;
+  border: 1px solid var(--facility-border);
+  border-top: 2px solid var(--facility-edge);
+  box-shadow:
+    0 -4px 14px var(--facility-shadow),
+    0 0 16px var(--facility-glow),
+    0 10px 30px rgba(18, 40, 90, 0.06);
+  transition: box-shadow 220ms ease-out;
+}
+
+.facility-card:nth-child(odd) {
+  --facility-border: rgba(232, 129, 26, 0.34);
+  --facility-edge: rgba(232, 129, 26, 0.78);
+  --facility-glow: rgba(232, 129, 26, 0.14);
+  --facility-shadow: rgba(232, 129, 26, 0.2);
+}
+
+.facility-card:nth-child(even) {
+  --facility-border: rgba(37, 99, 235, 0.3);
+  --facility-edge: rgba(37, 99, 235, 0.76);
+  --facility-glow: rgba(37, 99, 235, 0.13);
+  --facility-shadow: rgba(37, 99, 235, 0.19);
+}
+
+.facility-card:hover {
+  box-shadow:
+    0 -6px 18px var(--facility-shadow),
+    0 0 22px var(--facility-glow),
+    0 12px 32px rgba(18, 40, 90, 0.1);
+}
+
 .facility-media-frame {
   position: relative;
-  height: 170px;
+  height: 200px;
   overflow: hidden;
   border: 1px solid #dbe3ef;
   border-radius: 12px;

@@ -1,8 +1,18 @@
-import { Check, Lightbulb, BadgeCheck, Laptop, UserRound } from 'lucide-react'
-import { useEffect, useRef } from 'react'
+import { Check, Lightbulb, BadgeCheck, Laptop, UserRound, Eye, Target } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
 import { usePageMeta } from '../components/Layout.jsx'
 import { Section, PageHeader, Placeholder, IconCard } from '../components/ui.jsx'
 import { OBJECTIVES } from '../data.js'
+
+const ABOUT_PHOTOS = [
+  { src: '/aboutus/aboutus1.jpeg', alt: 'REED students and their teacher' },
+  { src: '/aboutus/aboutus2.jpeg', alt: 'A class of REED students with their teacher' },
+  { src: '/aboutus/aboutus3.jpeg', alt: 'REED students learning together' },
+  { src: '/aboutus/aboutus4.jpeg', alt: 'Young REED students with their teacher' },
+  { src: '/aboutus/abooutus5.jpeg', alt: 'Young REED students with their teacher' },
+  { src: '/aboutus/aboutus6.jpeg', alt: 'REED students celebrating graduation' },
+  { src: '/aboutus/aboutus%20.jpeg', alt: 'REED students gathered for a class photo' },
+]
 
 const BOARD_MEMBERS = [
   { name: 'Mach Raj Maharjan', post: 'Chairman', image: '/board%20members/mach%20raj%20maharjan.jpeg' },
@@ -15,6 +25,53 @@ const BOARD_MEMBERS = [
   { name: 'Pramila Adhikari', post: 'Director', image: '/board%20members/pramila%20adhikari.jpeg' },
   { name: 'Thir Lal Pandey', post: 'Director / Academic Advisor', image: '/board%20members/thir%20lal%20pandey.jpeg' },
 ]
+
+function AboutPhotoBook() {
+  const [activeIndex, setActiveIndex] = useState(0)
+  const [turningTo, setTurningTo] = useState(null)
+  const nextIndex = turningTo ?? (activeIndex + 1) % ABOUT_PHOTOS.length
+
+  useEffect(() => {
+    if (turningTo === null) return undefined
+
+    const timeout = window.setTimeout(() => {
+      setActiveIndex(turningTo)
+      setTurningTo(null)
+    }, 760)
+
+    return () => window.clearTimeout(timeout)
+  }, [turningTo])
+
+  useEffect(() => {
+    if (turningTo !== null || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return undefined
+    }
+
+    const interval = window.setInterval(() => {
+      setTurningTo((activeIndex + 1) % ABOUT_PHOTOS.length)
+    }, 3000)
+
+    return () => window.clearInterval(interval)
+  }, [activeIndex, turningTo])
+
+  return (
+    <div className="about-photo-book">
+      <div className="about-photo-book-stage" aria-live="polite">
+        <img
+          src={ABOUT_PHOTOS[nextIndex].src}
+          alt=""
+          className="about-photo-book-image about-photo-book-back"
+        />
+        <img
+          key={activeIndex}
+          src={ABOUT_PHOTOS[activeIndex].src}
+          alt={ABOUT_PHOTOS[activeIndex].alt}
+          className={`about-photo-book-image about-photo-book-front${turningTo !== null ? ' is-turning' : ''}`}
+        />
+      </div>
+    </div>
+  )
+}
 
 export default function About() {
   usePageMeta('About Us', 'About REED Model Secondary School: history, vision, mission, values and objectives.')
@@ -59,18 +116,23 @@ export default function About() {
             <p className="text-justify">REED provides education from Nursery to Grade 12 in a welcoming and disciplined academic environment. With experienced teachers, suitable infrastructure and modern teaching methods, it aims to make learning engaging, practical and meaningful.</p>
             <p className="text-justify">Co-curricular and extracurricular activities help students develop creativity, confidence, teamwork and independent thinking.</p>
           </div>
-          <img
-            src="/welcome.png"
-            alt="Welcome to REED Model Secondary School"
-            className="min-h-[300px] w-full h-full rounded-xl object-cover shadow-md"
-            loading="lazy"
-          />
+          <AboutPhotoBook />
         </div>
       </Section>
       <Section alt id="vision">
-        <div className="grid gap-5 md:grid-cols-2">
-          <div ref={visionCardRef} className="card about-hover-card vision-mission-card border-t-[3px] border-navy"><h2>Our Vision</h2><p>To nurture creative, confident and responsible learners through quality education, practical experiences and an environment that encourages independent thinking.</p></div>
-          <div ref={missionCardRef} className="card about-hover-card vision-mission-card border-t-[3px] border-leaf"><h2>Our Mission</h2><p>To provide accessible, student-centred education that combines academic excellence, practical learning, discipline and extracurricular activities while supporting the individual potential of every student.</p></div>
+        <div className="vision-mission-banner grid gap-5 md:grid-cols-2">
+          <article ref={visionCardRef} className="about-hover-card vision-mission-card vision-mission-vision">
+            <span className="vision-mission-icon"><Eye size={24} strokeWidth={2} aria-hidden="true" /></span>
+            <span className="vision-mission-eyebrow">Our direction</span>
+            <h2>Our Vision</h2>
+            <p>To nurture creative, confident and responsible learners through quality education, practical experiences and an environment that encourages independent thinking.</p>
+          </article>
+          <article ref={missionCardRef} className="about-hover-card vision-mission-card vision-mission-mission">
+            <span className="vision-mission-icon"><Target size={24} strokeWidth={2} aria-hidden="true" /></span>
+            <span className="vision-mission-eyebrow">Our commitment</span>
+            <h2>Our Mission</h2>
+            <p>To provide accessible, student-centred education that combines academic excellence, practical learning, discipline and extracurricular activities while supporting the individual potential of every student.</p>
+          </article>
         </div>
       </Section>
       <Section id="values">

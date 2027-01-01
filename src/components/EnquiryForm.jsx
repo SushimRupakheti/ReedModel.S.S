@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mgayppky'
+const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xrpkddvg'
 
 export default function EnquiryForm({ fields, submitLabel }) {
   const [errors, setErrors] = useState({})

@@ -354,6 +354,11 @@
     url('/board%20members/board_bg2.jpg') center / cover no-repeat;
 }
 
+.school-leaders-grid {
+  max-width: 960px;
+  margin-inline: auto;
+}
+
 .board-member-card-featured {
   width: min(100%, 340px);
   border-top: 3px solid #2e8b57;

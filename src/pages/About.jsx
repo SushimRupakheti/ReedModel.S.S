@@ -26,6 +26,12 @@ const BOARD_MEMBERS = [
   { name: 'Thir Lal Pandey', post: 'Director / Academic Advisor', image: '/board%20members/thir%20lal%20pandey.jpeg' },
 ]
 
+const SCHOOL_LEADERS = [
+  { name: 'Narendra Dhami', post: 'Principal', image: '/board%20members/Principal.jpeg' },
+  { name: 'Er. Madhav Devkota', post: 'Secondary Coordinator', image: null },
+  { name: 'Abina Rijal', post: 'ECD Coordinator', image: '/board%20members/Abina%20RIjal.jpeg' },
+]
+
 function AboutPhotoBook() {
   const [activeIndex, setActiveIndex] = useState(0)
   const [turningTo, setTurningTo] = useState(null)
@@ -174,6 +180,29 @@ export default function About() {
                   <div className="board-member-info">
                     <h3>{member.name}</h3>
                     <p>{member.post}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </div>
+        <div className="mt-14">
+          <h2>School Leadership</h2>
+          <div className="board-members-backdrop">
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 school-leaders-grid">
+              {SCHOOL_LEADERS.map((leader) => (
+                <article key={leader.name} className="board-member-card">
+                  {leader.image ? (
+                    <img src={leader.image} alt={leader.name} className="board-member-photo-image" loading="lazy" />
+                  ) : (
+                    <div className="board-member-photo" role="img" aria-label={`Photo placeholder for ${leader.name}`}>
+                      <UserRound size={54} strokeWidth={1.4} aria-hidden="true" />
+                      <span>Photo</span>
+                    </div>
+                  )}
+                  <div className="board-member-info">
+                    <h3>{leader.name}</h3>
+                    <p>{leader.post}</p>
                   </div>
                 </article>
               ))}

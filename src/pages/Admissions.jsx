@@ -34,6 +34,20 @@ export default function Admissions() {
       </Section>
       <Section alt id="faq">
         <h2>Frequently Asked Questions</h2>
+        <script type="application/ld+json">
+          {JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            mainEntity: FAQS.map(([question, answer]) => ({
+              '@type': 'Question',
+              name: question,
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: answer,
+              },
+            })),
+          })}
+        </script>
         {FAQS.map(([q, a]) => (
           <details key={q} className="mb-2.5 rounded-md border border-line bg-white px-4 py-3">
             <summary className="cursor-pointer font-semibold text-navy">{q}</summary>

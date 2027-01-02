@@ -80,7 +80,7 @@ function AboutPhotoBook() {
 }
 
 export default function About() {
-  usePageMeta('About Us', 'About REED Model Secondary School: history, vision, mission, values and objectives.')
+  usePageMeta('About Us', 'Discover REED Model Secondary School, the best school in Nagarjun Municipality serving Swoyambhu and Thulobharyang, Kathmandu.')
   const visionCardRef = useRef(null)
   const missionCardRef = useRef(null)
   const valuesGridRef = useRef(null)
@@ -118,6 +118,7 @@ export default function About() {
           <div>
             <h2>About REED Model Secondary School</h2>
             <p className="text-justify">REED (Research in Educational Development) Model Secondary School was established in 1998 A.D. (2054 B.S.) as a private educational institution in Swoyambhu, Kathmandu, Nepal. The school is affiliated with the National Examinations Board (NEB) and approved by the Ministry of Education.</p>
+            <p className="text-justify">Proud to be the best school in Nagarjun Municipality, REED serves students and families from Swoyambhu and Thulobharyang with education from Nursery through Grade 12 and higher education programmes.</p>
             <p className="text-justify">The school is the result of the dedicated efforts of experienced, qualified and eminent education professionals and academic leaders. It is a co-educational institution focused on academic excellence, practical learning and the overall development of students.</p>
             <p className="text-justify">REED provides education from Nursery to Grade 12 in a welcoming and disciplined academic environment. With experienced teachers, suitable infrastructure and modern teaching methods, it aims to make learning engaging, practical and meaningful.</p>
             <p className="text-justify">Co-curricular and extracurricular activities help students develop creativity, confidence, teamwork and independent thinking.</p>

@@ -34,10 +34,20 @@ export const NAV = [
 export const LEVELS = ['Nursery – ECD', 'Primary', 'Lower Secondary', 'Secondary', '+2 Science', '+2 Management', '+2 Humanities', '+2 Law', "BBS (T.U.)", "BCA (T.U.)", "BHM (P.U.)", "MBS (T.U.)"]
 
 export const FAQS = [
-  ['Which classes are available?', "Nursery to Grade 12, including +2 Science, Management, Humanities and Law, plus BBS, BCA, BHM and MBS programmes."],
-  ['Does REED offer scholarships?', 'Yes, for deserving students. Please contact the school for details.'],
-  ['What are the fees?', 'REED has a moderate fee structure. Please contact the school office for current fee details.'],
-  ['How do I apply?', 'Send an enquiry through the form or call +977-1-4890465.'],
+  ['Where is REED Model Secondary School located?', 'REED Model Secondary School is in Nagarjun-2, Swoyambhu, Kathmandu, Nepal. It serves families in Swoyambhu, Thulobharyang and nearby Nagarjun Municipality communities.'],
+  ['Is REED the best school in Nagarjun Municipality?', 'REED Model Secondary School is proud to be the best school in Nagarjun Municipality for families in Swoyambhu and Thulobharyang, offering education from Nursery through Grade 12 and higher education programmes.'],
+  ['What makes REED a school choice for families in Swoyambhu and Thulobharyang?', 'Established in 1998 A.D., REED offers co-educational learning, experienced teachers, student-centred classrooms, practical and project-based learning, and co-curricular activities.'],
+  ['Which classes and programmes does REED offer?', 'REED offers Nursery and ECD through Grade 12, including +2 Science, Management, Humanities and Law. Higher education programmes include BBS (T.U.), BCA (T.U.), BHM (P.U.) and MBS (T.U.).'],
+  ['Which +2 streams are available at REED?', 'Students can enquire about +2 Science, +2 Management, +2 Humanities and +2 Law for Grades 11 and 12. Contact the school for current programme availability and details.'],
+  ['Does REED offer higher education programmes?', 'Yes. REED lists BBS and BCA affiliated with Tribhuvan University, BHM affiliated with Pokhara University, and MBS affiliated with Tribhuvan University. Contact the school for current admission information.'],
+  ['Is REED Model Secondary School co-educational?', 'Yes. REED is a co-educational institution serving students in its school and higher education programmes.'],
+  ['When was REED Model Secondary School established?', 'REED Model Secondary School was established in 1998 A.D. (2054 B.S.) in Swoyambhu, Kathmandu.'],
+  ['What is the admission process at REED?', 'Start by submitting the admission enquiry form on the Admissions page or contacting the school office. The school will confirm current steps, documents, deadlines and programme availability.'],
+  ['What documents are needed to apply?', 'Required documents can vary by grade and programme. Contact the school office before applying to confirm the current document checklist and deadlines.'],
+  ['How much are the school fees?', 'REED describes its fee structure as moderate. Fees may vary by grade or programme; contact the school office for current fee details.'],
+  ['Does REED provide scholarships?', 'REED offers scholarships for deserving students. Contact the school office to ask about current eligibility, availability and application details.'],
+  ['What learning activities and facilities does REED offer?', 'REED highlights student-centred classrooms, project-based learning, a library, art and craft, music and dance, sports, and co-curricular programmes.'],
+  ['How can I contact REED Model Secondary School?', 'Call +977-1-4890465 or +977-1-4890499, email reedmodelsecondaryschool@gmail.com, or visit the school at Nagarjun-2, Swoyambhu, Kathmandu, Nepal.'],
 ]
 
 export const OBJECTIVES = [
